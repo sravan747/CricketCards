@@ -1,0 +1,1180 @@
+{
+  "datasetName": "IPL 2026 Franchises & Squads (Separate from T20I)",
+  "source": "openIPL 2026 (https://github.com/sachin-dul/openIPL)",
+  "sourceUrl": "https://github.com/sachin-dul/openIPL/tree/main/data/2026",
+  "generatedAt": "2026-12-31T16:22:21.495819+00:00",
+  "note": "Franchise membership and 2026 IPL match counts are stored strictly separately from T20I international career statistics.",
+  "teamCount": 10,
+  "teams": [
+    {
+      "name": "Royal Challengers Bengaluru",
+      "shortCode": "RCB",
+      "season": 2026,
+      "position": 1,
+      "played": 14,
+      "won": 9,
+      "lost": 5,
+      "noResult": 0,
+      "netRunRate": 0.783,
+      "points": 18,
+      "squadCount": 17,
+      "players": [
+        {
+          "name": "Abhinandan Singh",
+          "role": "bowler",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "B Kumar",
+          "role": "all-rounder",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "D Padikkal",
+          "role": "batter",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "JA Duffy",
+          "role": "bowler",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "JG Bethell",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "JM Cox",
+          "role": "batter",
+          "seasonMatches2026": 0
+        },
+        {
+          "name": "JM Sharma",
+          "role": "batter",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "JR Hazlewood",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "KH Pandya",
+          "role": "all-rounder",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "PD Salt",
+          "role": "batter",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "R Shepherd",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "RM Patidar",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Rasikh Salam",
+          "role": "all-rounder",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "Suyash Sharma",
+          "role": "bowler",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "TH David",
+          "role": "all-rounder",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "V Kohli",
+          "role": "batter",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "VR Iyer",
+          "role": "batter",
+          "seasonMatches2026": 6
+        }
+      ]
+    },
+    {
+      "name": "Gujarat Titans",
+      "shortCode": "GT",
+      "season": 2026,
+      "position": 2,
+      "played": 14,
+      "won": 9,
+      "lost": 5,
+      "noResult": 0,
+      "netRunRate": 0.695,
+      "points": 18,
+      "squadCount": 19,
+      "players": [
+        {
+          "name": "Arshad Khan",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "Ashok Sharma",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "B Sai Sudharsan",
+          "role": "batter",
+          "seasonMatches2026": 17
+        },
+        {
+          "name": "GD Phillips",
+          "role": "batter",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "JC Buttler",
+          "role": "batter",
+          "seasonMatches2026": 17
+        },
+        {
+          "name": "JO Holder",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "K Khejroliya",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "K Rabada",
+          "role": "all-rounder",
+          "seasonMatches2026": 17
+        },
+        {
+          "name": "Kumar Kushagra",
+          "role": "batter",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "M Prasidh Krishna",
+          "role": "all-rounder",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "M Shahrukh Khan",
+          "role": "batter",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "MJ Suthar",
+          "role": "bowler",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "Mohammed Siraj",
+          "role": "all-rounder",
+          "seasonMatches2026": 17
+        },
+        {
+          "name": "N Sindhu",
+          "role": "batter",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "R Sai Kishore",
+          "role": "bowler",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "R Tewatia",
+          "role": "batter",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "Rashid Khan",
+          "role": "all-rounder",
+          "seasonMatches2026": 17
+        },
+        {
+          "name": "Shubman Gill",
+          "role": "batter",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "Washington Sundar",
+          "role": "all-rounder",
+          "seasonMatches2026": 16
+        }
+      ]
+    },
+    {
+      "name": "Sunrisers Hyderabad",
+      "shortCode": "SRH",
+      "season": 2026,
+      "position": 3,
+      "played": 14,
+      "won": 9,
+      "lost": 5,
+      "noResult": 0,
+      "netRunRate": 0.524,
+      "points": 18,
+      "squadCount": 20,
+      "players": [
+        {
+          "name": "Abhishek Sharma",
+          "role": "all-rounder",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "Aniket Verma",
+          "role": "batter",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "D Madushanka",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "DA Payne",
+          "role": "all-rounder",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "E Malinga",
+          "role": "all-rounder",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "H Klaasen",
+          "role": "batter",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "HV Patel",
+          "role": "all-rounder",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "Harsh Dubey",
+          "role": "all-rounder",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "Ishan Kishan",
+          "role": "batter",
+          "seasonMatches2026": 15
+        },
+        {
+          "name": "JD Unadkat",
+          "role": "all-rounder",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "LS Livingstone",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "Nithish Kumar Reddy",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "PJ Cummins",
+          "role": "all-rounder",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "PP Hinge",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "R Smaran",
+          "role": "batter",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "S Arora",
+          "role": "batter",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "Sakib Hussain",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Salil Arora",
+          "role": "batter",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "Shivang Kumar",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "TM Head",
+          "role": "all-rounder",
+          "seasonMatches2026": 15
+        }
+      ]
+    },
+    {
+      "name": "Rajasthan Royals",
+      "shortCode": "RR",
+      "season": 2026,
+      "position": 4,
+      "played": 14,
+      "won": 8,
+      "lost": 6,
+      "noResult": 0,
+      "netRunRate": 0.189,
+      "points": 16,
+      "squadCount": 20,
+      "players": [
+        {
+          "name": "AF Milne",
+          "role": "all-rounder",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "Brijesh Sharma",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "D Ferreira",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Dhruv Jurel",
+          "role": "batter",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "JC Archer",
+          "role": "all-rounder",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "LG Pretorius",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "MD Shanaka",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "N Burger",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "R Parag",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "RA Jadeja",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Ravi Bishnoi",
+          "role": "all-rounder",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "Ravi Singh",
+          "role": "batter",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "SB Dubey",
+          "role": "batter",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "SO Hetmyer",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "SS Mishra",
+          "role": "all-rounder",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "Sandeep Sharma",
+          "role": "bowler",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "TU Deshpande",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "V Suryavanshi",
+          "role": "batter",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "YBK Jaiswal",
+          "role": "batter",
+          "seasonMatches2026": 16
+        },
+        {
+          "name": "Yash Raj Punja",
+          "role": "bowler",
+          "seasonMatches2026": 8
+        }
+      ]
+    },
+    {
+      "name": "Punjab Kings",
+      "shortCode": "PBKS",
+      "season": 2026,
+      "position": 5,
+      "played": 14,
+      "won": 7,
+      "lost": 6,
+      "noResult": 1,
+      "netRunRate": 0.309,
+      "points": 15,
+      "squadCount": 20,
+      "players": [
+        {
+          "name": "Arshdeep Singh",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Azmatullah Omarzai",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "BJ Dwarshuis",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "C Connolly",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Harpreet Brar",
+          "role": "all-rounder",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "LH Ferguson",
+          "role": "bowler",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "M Jansen",
+          "role": "all-rounder",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "MP Stoinis",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "N Wadhera",
+          "role": "batter",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "P Dubey",
+          "role": "batter",
+          "seasonMatches2026": 0
+        },
+        {
+          "name": "P Simran Singh",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Priyansh Arya",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "SS Iyer",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Shashank Singh",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Suryansh Shedge",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "Vijaykumar Vyshak",
+          "role": "all-rounder",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "Vishnu Vinod",
+          "role": "batter",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "XC Bartlett",
+          "role": "all-rounder",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "YS Chahal",
+          "role": "bowler",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "Yash Thakur",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        }
+      ]
+    },
+    {
+      "name": "Delhi Capitals",
+      "shortCode": "DC",
+      "season": 2026,
+      "position": 6,
+      "played": 14,
+      "won": 7,
+      "lost": 7,
+      "noResult": 0,
+      "netRunRate": -0.651,
+      "points": 14,
+      "squadCount": 22,
+      "players": [
+        {
+          "name": "AR Patel",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Abishek Porel",
+          "role": "batter",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "Ashutosh Sharma",
+          "role": "batter",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "Auqib Nabi",
+          "role": "all-rounder",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "DA Miller",
+          "role": "batter",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "KA Jamieson",
+          "role": "all-rounder",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "KK Nair",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "KL Rahul",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Kuldeep Yadav",
+          "role": "all-rounder",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "L Ngidi",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "M Tiwari",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "MA Starc",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "Mukesh Kumar",
+          "role": "bowler",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "N Rana",
+          "role": "all-rounder",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "P Nissanka",
+          "role": "batter",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "PVD Chameera",
+          "role": "all-rounder",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "SU Parakh",
+          "role": "batter",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "Sameer Rizvi",
+          "role": "batter",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "T Natarajan",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "T Stubbs",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "T Vijay",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "V Nigam",
+          "role": "all-rounder",
+          "seasonMatches2026": 5
+        }
+      ]
+    },
+    {
+      "name": "Kolkata Knight Riders",
+      "shortCode": "KKR",
+      "season": 2026,
+      "position": 7,
+      "played": 14,
+      "won": 6,
+      "lost": 7,
+      "noResult": 1,
+      "netRunRate": -0.147,
+      "points": 13,
+      "squadCount": 19,
+      "players": [
+        {
+          "name": "A Raghuvanshi",
+          "role": "batter",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "AM Rahane",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "AS Roy",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "B Muzarabani",
+          "role": "bowler",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "C Green",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "CV Varun",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "FH Allen",
+          "role": "batter",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Kartik Tyagi",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "M Pathirana",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "MK Pandey",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "Navdeep Saini",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "R Powell",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "RK Singh",
+          "role": "batter",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Ramandeep Singh",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "SP Narine",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "SR Dubey",
+          "role": "all-rounder",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "T Dahiya",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "TL Seifert",
+          "role": "batter",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "VG Arora",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        }
+      ]
+    },
+    {
+      "name": "Chennai Super Kings",
+      "shortCode": "CSK",
+      "season": 2026,
+      "position": 8,
+      "played": 14,
+      "won": 6,
+      "lost": 8,
+      "noResult": 0,
+      "netRunRate": -0.345,
+      "points": 12,
+      "squadCount": 21,
+      "players": [
+        {
+          "name": "A Kamboj",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "A Mhatre",
+          "role": "batter",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "AJ Hosein",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "D Brevis",
+          "role": "batter",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "Gurjapneet Singh",
+          "role": "bowler",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "J Overton",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "KK Ahmed",
+          "role": "bowler",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "Kartik Sharma",
+          "role": "batter",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "MJ Henry",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "MW Short",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "Mukesh Choudhary",
+          "role": "all-rounder",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "Noor Ahmad",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "PR Veer",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "RD Chahar",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "RD Gaikwad",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "RS Ghosh",
+          "role": "bowler",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "S Dube",
+          "role": "all-rounder",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "SH Johnson",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "SN Khan",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "SV Samson",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Urvil Patel",
+          "role": "batter",
+          "seasonMatches2026": 7
+        }
+      ]
+    },
+    {
+      "name": "Mumbai Indians",
+      "shortCode": "MI",
+      "season": 2026,
+      "position": 9,
+      "played": 14,
+      "won": 4,
+      "lost": 10,
+      "noResult": 0,
+      "netRunRate": -0.584,
+      "points": 8,
+      "squadCount": 23,
+      "players": [
+        {
+          "name": "AM Ghazanfar",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Ashwani Kumar",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "C Bosch",
+          "role": "all-rounder",
+          "seasonMatches2026": 6
+        },
+        {
+          "name": "DL Chahar",
+          "role": "all-rounder",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "DV Malewar",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "HH Pandya",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "JJ Bumrah",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Krish Bhagat",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "M Markande",
+          "role": "bowler",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "MJ Santner",
+          "role": "all-rounder",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "Naman Dhir",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Q de Kock",
+          "role": "batter",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "R Minz",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "RA Bawa",
+          "role": "all-rounder",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "RD Rickelton",
+          "role": "batter",
+          "seasonMatches2026": 12
+        },
+        {
+          "name": "RG Sharma",
+          "role": "batter",
+          "seasonMatches2026": 9
+        },
+        {
+          "name": "Raghu Sharma",
+          "role": "bowler",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "SA Yadav",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "SE Rutherford",
+          "role": "batter",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "SN Thakur",
+          "role": "all-rounder",
+          "seasonMatches2026": 8
+        },
+        {
+          "name": "TA Boult",
+          "role": "all-rounder",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "Tilak Varma",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "WG Jacks",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        }
+      ]
+    },
+    {
+      "name": "Lucknow Super Giants",
+      "shortCode": "LSG",
+      "season": 2026,
+      "position": 10,
+      "played": 14,
+      "won": 4,
+      "lost": 10,
+      "noResult": 0,
+      "netRunRate": -0.74,
+      "points": 8,
+      "squadCount": 23,
+      "players": [
+        {
+          "name": "A Badoni",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "A Nortje",
+          "role": "all-rounder",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "AA Kulkarni",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "AK Markram",
+          "role": "all-rounder",
+          "seasonMatches2026": 11
+        },
+        {
+          "name": "Abdul Samad",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "Akash Singh",
+          "role": "bowler",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "Akshat Raghuwanshi",
+          "role": "batter",
+          "seasonMatches2026": 2
+        },
+        {
+          "name": "Arjun Tendulkar",
+          "role": "all-rounder",
+          "seasonMatches2026": 1
+        },
+        {
+          "name": "Avesh Khan",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "DS Rathi",
+          "role": "all-rounder",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "GF Linde",
+          "role": "all-rounder",
+          "seasonMatches2026": 3
+        },
+        {
+          "name": "Himmat Singh",
+          "role": "batter",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "JP Inglis",
+          "role": "batter",
+          "seasonMatches2026": 5
+        },
+        {
+          "name": "M Siddharth",
+          "role": "bowler",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "MD Choudhary",
+          "role": "batter",
+          "seasonMatches2026": 10
+        },
+        {
+          "name": "MP Yadav",
+          "role": "all-rounder",
+          "seasonMatches2026": 4
+        },
+        {
+          "name": "MR Marsh",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Mohammed Shami",
+          "role": "all-rounder",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Mohsin Khan",
+          "role": "all-rounder",
+          "seasonMatches2026": 7
+        },
+        {
+          "name": "N Pooran",
+          "role": "batter",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "Prince Yadav",
+          "role": "all-rounder",
+          "seasonMatches2026": 14
+        },
+        {
+          "name": "RR Pant",
+          "role": "batter",
+          "seasonMatches2026": 13
+        },
+        {
+          "name": "Shahbaz Ahmed",
+          "role": "all-rounder",
+          "seasonMatches2026": 5
+        }
+      ]
+    }
+  ]
+}

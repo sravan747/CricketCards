@@ -25,8 +25,32 @@ export type NextActionHintId =
   | 'CONTINUE_SUDDEN_DEATH'
   | 'VIEW_FINAL_RESULT';
 
-export type PlayerPoolId = 'ALL' | 'ALL_MIX' | 'IPL' | 'WORLD_CUP' | 'INDIA';
+export type PlayerPoolId = 'ALL' | 'ALL_MIX' | 'IPL' | 'WORLD_CUP' | 'INDIA' | 'WOMEN_T20I';
+export type CricketGender = 'MEN' | 'WOMEN';
 export type RoomStatusId = 'WAITING' | 'IN_GAME' | 'COMPLETED';
+export type MatchModeId = 'LAST_STANDING' | 'FIXED_ROUNDS';
+export type CelebrationEventType =
+  | 'POINT_EARNED'
+  | 'ROUND_WIN'
+  | 'SUDDEN_DEATH_WIN'
+  | 'MATCH_WIN'
+  | 'ROUND_TIE';
+
+export interface CelebrationPayload {
+  eventId: string;
+  eventType: CelebrationEventType;
+  matchId: string;
+  roundNumber: number;
+  winnerParticipantIds: string[];
+  winnerDisplayNames: string[];
+  pointsAwarded: number;
+  cardsWon: number;
+  categoryLabel: string;
+  bestValueDisplay: string;
+  isSuddenDeath: boolean;
+  isMatchWin: boolean;
+  timestamp: string;
+}
 
 export interface PlayerPoolInfo {
   id: PlayerPoolId;
@@ -38,6 +62,7 @@ export interface PlayerPoolInfo {
   cardsPerPlayer: number;
   regulationRounds: number;
   suddenDeathRounds: number;
+  gender?: CricketGender;
 }
 
 export interface RoomMember {
@@ -55,10 +80,13 @@ export interface RoomSnapshot {
   hostParticipantId: string;
   poolId: PlayerPoolId;
   poolLabel: string;
+  gameMode: MatchModeId;
   maxPlayers: number;
   cardsPerPlayer: number;
   regulationRounds: number;
   suddenDeathRounds: number;
+  maxRounds: number;
+  balanceShuffle: boolean;
   members: RoomMember[];
   matchId: string | null;
   createdAt: string;
@@ -129,10 +157,20 @@ export interface PlayerImageDatasetFile {
 
 export interface PlayerRecord {
   id: string;
+  cricsheetId?: string;
+  espncricinfoId?: string | null;
+  wikidataId?: string;
   name: string;
+  fullName?: string;
+  displayName?: string;
+  gender?: CricketGender;
   country: string;
   countryCode: string;
+  flag?: string;
+  teams?: string[];
   role: PlayingRoleId;
+  battingStyle?: string | null;
+  bowlingStyle?: string | null;
   stats: PlayerStats;
   metadata: PlayerDataMetadata;
   image?: PlayerImageMetadata | null;
@@ -153,8 +191,10 @@ export interface PlayerDatasetFile {
 export interface PlayerSummary {
   id: string;
   name: string;
+  gender?: CricketGender;
   country: string;
   countryCode: string;
+  flag?: string;
   role: PlayingRoleId;
   matches: number | null;
   runs: number | null;
@@ -198,12 +238,15 @@ export interface RevealedCardResult {
   categoryValueDisplay: string;
   isBestValue: boolean;
   pointsAwarded: number;
+  cardsDelta: number;
+  sentToBottomOfWinner: boolean;
 }
 
 export interface RoundResult {
   matchId: string;
   roundNumber: number;
   phase: MatchPhaseId;
+  gameMode: MatchModeId;
   regulationRound: number;
   suddenDeathRound: number;
   chooserParticipantId: string;
@@ -217,23 +260,31 @@ export interface RoundResult {
   bestValueDisplay: string;
   revealedCards: RevealedCardResult[];
   updatedStandings: ParticipantStanding[];
+  cardsWon: number;
+  tiePotAfterRound: number;
+  eliminatedParticipantIds: string[];
+  nextChooserParticipantId: string | null;
   nextStatus: MatchStatusId;
   nextActionHint: NextActionHintId;
   summaryText: string;
+  celebration: CelebrationPayload;
 }
 
 export interface MatchSnapshot {
   matchId: string;
   phase: MatchPhaseId;
   status: MatchStatusId;
+  gameMode: MatchModeId;
   poolId?: PlayerPoolId;
   poolLabel?: string;
   cardsPerPlayer?: number;
+  balanceShuffle?: boolean;
   regulationRound: number;
   maxRegulationRounds: number;
   suddenDeathRound: number;
   maxSuddenDeathRounds: number;
   currentRoundNumber: number;
+  tiePotCount: number;
   chooserParticipantId: string;
   chooserDisplayName: string;
   standings: ParticipantStanding[];
@@ -247,11 +298,13 @@ export interface MatchSnapshot {
 export interface TurnState {
   matchId: string;
   phase: MatchPhaseId;
+  gameMode: MatchModeId;
   regulationRound: number;
   maxRegulationRounds: number;
   suddenDeathRound: number;
   maxSuddenDeathRounds: number;
   currentRoundNumber: number;
+  tiePotCount: number;
   chooserParticipantId: string;
   chooserDisplayName: string;
   chooserPrivateCard: PlayerRecord;
@@ -272,6 +325,7 @@ export interface FinalWinner {
   participantId: string;
   displayName: string;
   finalScore: number;
+  remainingCards: number;
   roundWins: number;
   roundTies: number;
 }
@@ -287,6 +341,7 @@ export interface WinningCategoryHighlight {
 
 export interface FinalResult {
   matchId: string;
+  gameMode: MatchModeId;
   isJointChampions: boolean;
   decidedInSuddenDeath: boolean;
   totalRegulationRoundsPlayed: number;
@@ -307,4 +362,33 @@ export interface DatasetInfo {
   upstreamLicense: string;
   latestMatchDate: string;
   playerCount: number;
+  menTotalPlayers?: number;
+  womenTotalPlayers?: number;
+  verifiedImagesCount?: number;
 }
+
+export interface InternationalTeamEntry {
+  name: string;
+  code: string;
+  flag: string;
+  gender: CricketGender;
+  matches: number;
+  totalPlayers: number;
+  latestMatchDate: string;
+}
+
+export interface IplTeamEntry2026 {
+  name: string;
+  shortCode: string;
+  season: number;
+  position: number | null;
+  played: number | null;
+  won: number | null;
+  lost: number | null;
+  noResult: number | null;
+  netRunRate: number | null;
+  points: number | null;
+  squadCount: number;
+  players: Array<{ name: string; role: string | null; seasonMatches2026: number | null }>;
+}
+

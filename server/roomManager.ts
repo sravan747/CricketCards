@@ -2,6 +2,8 @@ import crypto from 'node:crypto';
 import { getPoolInfo, isValidPoolId } from './dataset.ts';
 import { GameEngineError, gameEngine } from './gameEngine.ts';
 import type {
+  CelebrationPayload,
+  MatchModeId,
   MatchSnapshot,
   PlayerPoolId,
   RoomChatMessage,
@@ -28,7 +30,12 @@ interface InternalRoom {
   status: RoomStatusId;
   hostParticipantId: string;
   poolId: PlayerPoolId;
+  gameMode: MatchModeId;
   maxPlayers: number;
+  cardsPerPlayer: number;
+  maxRounds: number;
+  balanceShuffle: boolean;
+  nextSeatCounter: number;
   members: InternalRoomMember[];
   matchId: string | null;
   messages: RoomChatMessage[];
@@ -40,7 +47,9 @@ interface InternalRoom {
 type RoomListener = (
   event:
     | { type: 'room:updated'; room: RoomSnapshot }
-    | { type: 'room:chat'; message: RoomChatMessage },
+    | { type: 'room:chat'; message: RoomChatMessage }
+    | { type: 'room:kicked'; participantId: string; displayName: string }
+    | { type: 'room:celebration'; celebration: CelebrationPayload },
 ) => void;
 
 function cleanText(raw: unknown, maxLen: number): string {
@@ -59,11 +68,9 @@ function validateGifUrl(raw: unknown): string | null {
       errorCode: 'VALIDATION_ERROR',
     });
   }
-  // Allow bundled local GIFs under /gifs/*.gif
   if (/^\/gifs\/[a-z0-9_-]+\.gif$/i.test(trimmed)) {
     return trimmed;
   }
-  // Allow safe HTTPS image URLs only
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'https:') {
@@ -108,18 +115,51 @@ function generateToken(): string {
   return crypto.randomBytes(18).toString('base64url');
 }
 
+function clampCardsPerPlayer(poolId: PlayerPoolId, maxPlayers: number, requested: unknown): number {
+  const pool = getPoolInfo(poolId);
+  const maxSupported = Math.max(3, Math.floor(pool.playerCount / Math.max(2, maxPlayers)));
+  if (typeof requested === 'number' && Number.isFinite(requested)) {
+    return Math.min(maxSupported, Math.min(12, Math.max(3, Math.floor(requested))));
+  }
+  return Math.min(maxSupported, pool.cardsPerPlayer);
+}
+
+function parseGameMode(raw: unknown): MatchModeId {
+  if (typeof raw === 'string' && raw.trim().toUpperCase() === 'FIXED_ROUNDS') {
+    return 'FIXED_ROUNDS';
+  }
+  return 'LAST_STANDING';
+}
+
+function parseMaxRounds(raw: unknown, gameMode: MatchModeId, poolRegulation: number): number {
+  if (gameMode === 'FIXED_ROUNDS') {
+    return poolRegulation;
+  }
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    const val = Math.floor(raw);
+    if (val <= 0) return 0; // Unlimited until cards run out
+    return Math.min(60, Math.max(4, val));
+  }
+  return 0;
+}
+
 function toRoomSnapshot(room: InternalRoom): RoomSnapshot {
   const pool = getPoolInfo(room.poolId);
+  const regulationRounds =
+    room.gameMode === 'LAST_STANDING' ? room.maxRounds : pool.regulationRounds;
   return {
     code: room.code,
     status: room.status,
     hostParticipantId: room.hostParticipantId,
     poolId: room.poolId,
     poolLabel: pool.label,
+    gameMode: room.gameMode,
     maxPlayers: room.maxPlayers,
-    cardsPerPlayer: pool.cardsPerPlayer,
-    regulationRounds: pool.regulationRounds,
+    cardsPerPlayer: room.cardsPerPlayer,
+    regulationRounds,
     suddenDeathRounds: pool.suddenDeathRounds,
+    maxRounds: room.maxRounds,
+    balanceShuffle: room.balanceShuffle,
     members: room.members.map(({ token: _omit, ...member }) => ({ ...member })),
     matchId: room.matchId,
     createdAt: room.createdAt,
@@ -211,6 +251,38 @@ export class RoomManager {
     }
   }
 
+  private emitKicked(room: InternalRoom, participantId: string, displayName: string): void {
+    const subs = this.listeners.get(room.code);
+    if (!subs || subs.size === 0) return;
+    const payload = { type: 'room:kicked' as const, participantId, displayName };
+    for (const listener of subs) {
+      try {
+        listener(payload);
+      } catch {
+        // Ignore dropped listener errors
+      }
+    }
+  }
+
+  emitCelebration(matchId: string, celebration: CelebrationPayload): void {
+    for (const room of this.rooms.values()) {
+      if (room.matchId === matchId) {
+        const subs = this.listeners.get(room.code);
+        if (subs && subs.size > 0) {
+          const payload = { type: 'room:celebration' as const, celebration };
+          for (const listener of subs) {
+            try {
+              listener(payload);
+            } catch {
+              // Ignore dropped listener errors
+            }
+          }
+        }
+        break;
+      }
+    }
+  }
+
   subscribe(rawCode: string, listener: RoomListener): () => void {
     const room = this.requireRoom(rawCode);
     let subs = this.listeners.get(room.code);
@@ -231,6 +303,10 @@ export class RoomManager {
     hostName: unknown;
     poolId?: unknown;
     maxPlayers?: unknown;
+    gameMode?: unknown;
+    cardsPerPlayer?: unknown;
+    maxRounds?: unknown;
+    balanceShuffle?: unknown;
   }): { room: RoomSnapshot; participantId: string; seatToken: string } {
     const name = cleanName(input.hostName);
     if (!name) {
@@ -257,6 +333,10 @@ export class RoomManager {
         ? Math.floor(input.maxPlayers)
         : poolInfo.maxPlayers;
     const maxPlayers = Math.min(poolInfo.maxPlayers, Math.max(2, parsedMax));
+    const gameMode = parseGameMode(input.gameMode);
+    const cardsPerPlayer = clampCardsPerPlayer(poolId, maxPlayers, input.cardsPerPlayer);
+    const maxRounds = parseMaxRounds(input.maxRounds, gameMode, poolInfo.regulationRounds);
+    const balanceShuffle = typeof input.balanceShuffle === 'boolean' ? input.balanceShuffle : true;
 
     this.pruneExpired();
 
@@ -278,7 +358,12 @@ export class RoomManager {
       status: 'WAITING',
       hostParticipantId: host.participantId,
       poolId,
+      gameMode,
       maxPlayers,
+      cardsPerPlayer,
+      maxRounds,
+      balanceShuffle,
+      nextSeatCounter: 2,
       members: [host],
       matchId: null,
       messages: [],
@@ -304,19 +389,28 @@ export class RoomManager {
     hostToken: unknown,
     rawPoolId: unknown,
     rawMaxPlayers?: unknown,
+    extras?: {
+      gameMode?: unknown;
+      cardsPerPlayer?: unknown;
+      maxRounds?: unknown;
+      balanceShuffle?: unknown;
+    },
   ): RoomSnapshot {
     const room = this.requireRoom(rawCode);
     this.requireHost(room, hostToken);
 
     if (room.status !== 'WAITING') {
       throw new GameEngineError({
-        message: 'Cannot change player pool after the match has started.',
+        message: 'Cannot change room settings after the match has started.',
         status: 409,
         errorCode: 'INVALID_STATE',
       });
     }
 
-    const poolParam = typeof rawPoolId === 'string' ? rawPoolId.trim().toUpperCase() : '';
+    const poolParam =
+      typeof rawPoolId === 'string' && rawPoolId.trim()
+        ? rawPoolId.trim().toUpperCase()
+        : room.poolId;
     if (!isValidPoolId(poolParam)) {
       throw new GameEngineError({
         message: 'Select a valid player pool category.',
@@ -340,8 +434,25 @@ export class RoomManager {
       });
     }
 
+    const nextMode =
+      extras?.gameMode !== undefined ? parseGameMode(extras.gameMode) : room.gameMode;
+    const nextCards =
+      extras?.cardsPerPlayer !== undefined
+        ? clampCardsPerPlayer(poolParam, nextMax, extras.cardsPerPlayer)
+        : clampCardsPerPlayer(poolParam, nextMax, room.cardsPerPlayer);
+    const nextMaxRounds =
+      extras?.maxRounds !== undefined
+        ? parseMaxRounds(extras.maxRounds, nextMode, poolInfo.regulationRounds)
+        : parseMaxRounds(room.maxRounds, nextMode, poolInfo.regulationRounds);
+    const nextBalance =
+      typeof extras?.balanceShuffle === 'boolean' ? extras.balanceShuffle : room.balanceShuffle;
+
     room.poolId = poolParam;
     room.maxPlayers = nextMax;
+    room.gameMode = nextMode;
+    room.cardsPerPlayer = nextCards;
+    room.maxRounds = nextMaxRounds;
+    room.balanceShuffle = nextBalance;
     room.updatedAt = new Date().toISOString();
     this.emit(room);
     return toRoomSnapshot(room);
@@ -395,7 +506,8 @@ export class RoomManager {
     }
 
     const seatIndex = room.members.length;
-    const participantId = `p-${seatIndex + 1}`;
+    const participantId = `p-${room.nextSeatCounter}`;
+    room.nextSeatCounter += 1;
     const token = generateToken();
     const now = new Date().toISOString();
 
@@ -461,9 +573,11 @@ export class RoomManager {
     }
 
     const seatIndex = room.members.length;
+    const participantId = `p-${room.nextSeatCounter}`;
+    room.nextSeatCounter += 1;
     const now = new Date().toISOString();
     room.members.push({
-      participantId: `p-${seatIndex + 1}`,
+      participantId,
       seatIndex,
       displayName: name,
       isHost: false,
@@ -472,6 +586,55 @@ export class RoomManager {
       token: generateToken(),
     });
     room.updatedAt = now;
+    this.emit(room);
+    return toRoomSnapshot(room);
+  }
+
+  removeMember(rawCode: string, hostToken: unknown, targetParticipantId: unknown): RoomSnapshot {
+    const room = this.requireRoom(rawCode);
+    this.requireHost(room, hostToken);
+
+    if (room.status !== 'WAITING') {
+      throw new GameEngineError({
+        message: 'Players can only be removed before the match starts.',
+        status: 409,
+        errorCode: 'INVALID_STATE',
+      });
+    }
+
+    const targetId = typeof targetParticipantId === 'string' ? targetParticipantId.trim() : '';
+    if (!targetId) {
+      throw new GameEngineError({
+        message: 'Specify the player to remove.',
+        status: 400,
+        errorCode: 'VALIDATION_ERROR',
+      });
+    }
+
+    if (targetId === room.hostParticipantId) {
+      throw new GameEngineError({
+        message: 'The room host cannot remove themselves.',
+        status: 400,
+        errorCode: 'VALIDATION_ERROR',
+      });
+    }
+
+    const idx = room.members.findIndex((m) => m.participantId === targetId);
+    if (idx === -1) {
+      throw new GameEngineError({
+        message: 'Player not found in this room.',
+        status: 404,
+        errorCode: 'NOT_FOUND',
+      });
+    }
+
+    const [removed] = room.members.splice(idx, 1);
+    room.members.forEach((member, i) => {
+      member.seatIndex = i;
+    });
+    room.updatedAt = new Date().toISOString();
+
+    this.emitKicked(room, removed.participantId, removed.displayName);
     this.emit(room);
     return toRoomSnapshot(room);
   }
@@ -502,7 +665,13 @@ export class RoomManager {
       .sort((a, b) => a.seatIndex - b.seatIndex)
       .map((m) => m.displayName);
 
-    const match = gameEngine.createMatch(orderedNames, { poolId: room.poolId });
+    const match = gameEngine.createMatch(orderedNames, {
+      poolId: room.poolId,
+      gameMode: room.gameMode,
+      cardsPerPlayer: room.cardsPerPlayer,
+      maxRounds: room.maxRounds,
+      balanceShuffle: room.balanceShuffle,
+    });
     room.matchId = match.matchId;
     room.status = 'IN_GAME';
     room.updatedAt = new Date().toISOString();

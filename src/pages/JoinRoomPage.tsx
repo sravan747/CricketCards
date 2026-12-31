@@ -128,7 +128,7 @@ export function JoinRoomPage({
               setDisplayName(e.target.value);
               setError(null);
             }}
-            placeholder="e.g. Maya"
+            placeholder="e.g. Teja"
             autoComplete="nickname"
             className="min-h-[46px] w-full rounded-lg border border-[#F8FAFC]/14 bg-[#050507] px-4 text-sm text-[#F8FAFC] placeholder-[#6B8C7E] focus:border-[#F59E0B]"
           />

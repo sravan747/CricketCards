@@ -54,8 +54,32 @@ export type NextActionHint =
   | 'CONTINUE_SUDDEN_DEATH'
   | 'VIEW_FINAL_RESULT';
 
-export type PlayerPoolId = 'ALL' | 'ALL_MIX' | 'IPL' | 'WORLD_CUP' | 'INDIA';
+export type PlayerPoolId = 'ALL' | 'ALL_MIX' | 'IPL' | 'WORLD_CUP' | 'INDIA' | 'WOMEN_T20I';
+export type CricketGender = 'MEN' | 'WOMEN';
 export type RoomStatus = 'WAITING' | 'IN_GAME' | 'COMPLETED';
+export type MatchMode = 'LAST_STANDING' | 'FIXED_ROUNDS';
+export type CelebrationEventType =
+  | 'POINT_EARNED'
+  | 'ROUND_WIN'
+  | 'SUDDEN_DEATH_WIN'
+  | 'MATCH_WIN'
+  | 'ROUND_TIE';
+
+export interface CelebrationPayloadDto {
+  eventId: string;
+  eventType: CelebrationEventType;
+  matchId: string;
+  roundNumber: number;
+  winnerParticipantIds: string[];
+  winnerDisplayNames: string[];
+  pointsAwarded: number;
+  cardsWon: number;
+  categoryLabel: string;
+  bestValueDisplay: string;
+  isSuddenDeath: boolean;
+  isMatchWin: boolean;
+  timestamp: string;
+}
 
 export interface PlayerPoolInfoDto {
   id: PlayerPoolId;
@@ -67,6 +91,7 @@ export interface PlayerPoolInfoDto {
   cardsPerPlayer: number;
   regulationRounds: number;
   suddenDeathRounds: number;
+  gender?: CricketGender;
 }
 
 export interface RoomMemberDto {
@@ -84,10 +109,13 @@ export interface RoomSnapshotDto {
   hostParticipantId: string;
   poolId: PlayerPoolId;
   poolLabel: string;
+  gameMode: MatchMode;
   maxPlayers: number;
   cardsPerPlayer: number;
   regulationRounds: number;
   suddenDeathRounds: number;
+  maxRounds: number;
+  balanceShuffle: boolean;
   members: RoomMemberDto[];
   matchId: string | null;
   createdAt: string;
@@ -137,6 +165,9 @@ export interface DatasetInfoDto {
   upstreamLicense: string;
   latestMatchDate: string;
   playerCount: number;
+  menTotalPlayers?: number;
+  womenTotalPlayers?: number;
+  verifiedImagesCount?: number;
 }
 
 export interface PlayerDataMetadataDto {
@@ -197,8 +228,10 @@ export interface PlayerImagesResponseDto {
 export interface PlayerSummaryDto {
   id: string;
   name: string;
+  gender?: CricketGender;
   country: string;
   countryCode: string;
+  flag?: string;
   role: PlayingRole;
   matches: number | null;
   runs: number | null;
@@ -211,9 +244,15 @@ export interface PlayerSummaryDto {
 
 export interface PlayerDto {
   id: string;
+  cricsheetId?: string;
+  espncricinfoId?: string | null;
+  wikidataId?: string;
   name: string;
+  fullName?: string;
+  gender?: CricketGender;
   country: string;
   countryCode: string;
+  flag?: string;
   role: PlayingRole;
   stats: PlayerStatsDto;
   metadata: PlayerDataMetadataDto;
@@ -225,12 +264,55 @@ export interface PlayersListResponseDto {
   countries: string[];
   pools?: PlayerPoolInfoDto[];
   total: number;
+  gender?: CricketGender;
   dataset?: DatasetInfoDto;
+}
+
+export interface InternationalTeamDto {
+  name: string;
+  code: string;
+  flag: string;
+  gender: CricketGender;
+  matches: number;
+  totalPlayers: number;
+  latestMatchDate: string;
+}
+
+export interface IplTeam2026Dto {
+  name: string;
+  shortCode: string;
+  season: number;
+  position: number | null;
+  played: number | null;
+  won: number | null;
+  lost: number | null;
+  noResult: number | null;
+  netRunRate: number | null;
+  points: number | null;
+  squadCount: number;
+  players: Array<{ name: string; role: string | null; seasonMatches2026: number | null }>;
+}
+
+export interface TeamsOverviewResponseDto {
+  men: InternationalTeamDto[];
+  women: InternationalTeamDto[];
+  menLatestMatchDate: string;
+  womenLatestMatchDate: string;
+  ipl2026: {
+    source: string;
+    sourceUrl: string;
+    note: string;
+    teams: IplTeam2026Dto[];
+  };
 }
 
 export interface CreateMatchRequestDto {
   participantNames: string[];
   poolId?: PlayerPoolId;
+  gameMode?: MatchMode;
+  cardsPerPlayer?: number;
+  maxRounds?: number;
+  balanceShuffle?: boolean;
 }
 
 export interface PlayRoundRequestDto {
@@ -270,12 +352,15 @@ export interface RevealedCardResultDto {
   categoryValueDisplay: string;
   isBestValue: boolean;
   pointsAwarded: number;
+  cardsDelta: number;
+  sentToBottomOfWinner: boolean;
 }
 
 export interface RoundResultDto {
   matchId: string;
   roundNumber: number;
   phase: MatchPhase;
+  gameMode: MatchMode;
   regulationRound: number;
   suddenDeathRound: number;
   chooserParticipantId: string;
@@ -289,23 +374,31 @@ export interface RoundResultDto {
   bestValueDisplay: string;
   revealedCards: RevealedCardResultDto[];
   updatedStandings: ParticipantStandingDto[];
+  cardsWon: number;
+  tiePotAfterRound: number;
+  eliminatedParticipantIds: string[];
+  nextChooserParticipantId: string | null;
   nextStatus: MatchStatus;
   nextActionHint: NextActionHint;
   summaryText: string;
+  celebration: CelebrationPayloadDto;
 }
 
 export interface MatchSnapshotDto {
   matchId: string;
   phase: MatchPhase;
   status: MatchStatus;
+  gameMode: MatchMode;
   poolId?: PlayerPoolId;
   poolLabel?: string;
   cardsPerPlayer?: number;
+  balanceShuffle?: boolean;
   regulationRound: number;
   maxRegulationRounds: number;
   suddenDeathRound: number;
   maxSuddenDeathRounds: number;
   currentRoundNumber: number;
+  tiePotCount: number;
   chooserParticipantId: string;
   chooserDisplayName: string;
   standings: ParticipantStandingDto[];
@@ -319,11 +412,13 @@ export interface MatchSnapshotDto {
 export interface TurnStateDto {
   matchId: string;
   phase: MatchPhase;
+  gameMode: MatchMode;
   regulationRound: number;
   maxRegulationRounds: number;
   suddenDeathRound: number;
   maxSuddenDeathRounds: number;
   currentRoundNumber: number;
+  tiePotCount: number;
   chooserParticipantId: string;
   chooserDisplayName: string;
   chooserPrivateCard: PlayerDto;
@@ -344,6 +439,7 @@ export interface FinalWinnerDto {
   participantId: string;
   displayName: string;
   finalScore: number;
+  remainingCards: number;
   roundWins: number;
   roundTies: number;
 }
@@ -359,6 +455,7 @@ export interface WinningCategoryHighlightDto {
 
 export interface FinalResultDto {
   matchId: string;
+  gameMode: MatchMode;
   isJointChampions: boolean;
   decidedInSuddenDeath: boolean;
   totalRegulationRoundsPlayed: number;

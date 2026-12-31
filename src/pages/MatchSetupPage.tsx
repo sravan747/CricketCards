@@ -14,7 +14,7 @@ interface MatchSetupPageProps {
   onClearError: () => void;
 }
 
-const DEFAULT_NAMES = ['Aarav', 'Maya', 'Liam', 'Nadia'];
+const DEFAULT_NAMES = ['Vardhan', 'Teja', 'Sravan', 'Kiran'];
 const COUNTS = [2, 3, 4] as const;
 
 export function MatchSetupPage({

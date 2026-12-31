@@ -29,6 +29,7 @@ interface RoomChatPanelProps {
   messages: RoomChatMessageDto[];
   onMessageSent: (message: RoomChatMessageDto) => void;
   compact?: boolean;
+  localMode?: boolean;
   onClose?: () => void;
 }
 
@@ -48,6 +49,7 @@ export function RoomChatPanel({
   messages,
   onMessageSent,
   compact = false,
+  localMode = false,
   onClose,
 }: RoomChatPanelProps) {
   const [draft, setDraft] = useState('');
@@ -73,6 +75,24 @@ export function RoomChatPanel({
   }, [messages.length]);
 
   const sendPayload = async (payload: { text?: string; gifUrl?: string; gifTitle?: string }) => {
+    if (localMode) {
+      const localMsg: RoomChatMessageDto = {
+        id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        roomCode: roomCode || 'TABLE',
+        participantId: currentParticipantId,
+        displayName: currentDisplayName,
+        text: payload.text ?? null,
+        gifUrl: payload.gifUrl ?? null,
+        gifTitle: payload.gifTitle ?? null,
+        timestamp: new Date().toISOString(),
+      };
+      onMessageSent(localMsg);
+      setDraft('');
+      setCustomGifUrl('');
+      setGifOpen(false);
+      return;
+    }
+
     setSending(true);
     setError(null);
     try {
@@ -108,33 +128,30 @@ export function RoomChatPanel({
 
   return (
     <section
-      aria-label="Live room chat"
-      className={`flex flex-col rounded-2xl border border-white/10 bg-[#0C0D10] overflow-hidden ${
-        compact ? 'h-[430px]' : 'h-[420px]'
+      aria-label="Table chat"
+      className={`flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12] ${
+        compact ? 'h-[432px]' : 'h-[430px]'
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#08090C] px-4 py-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-live-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#38BDF8]" />
-          </span>
-          <h2 className="font-display truncate text-sm uppercase tracking-[0.06em] text-white">
-            Live Chat · <span className="font-mono-stat text-[#94A3B8]">{roomCode}</span>
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#090a0d] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#d4a84f]" aria-hidden="true" />
+          <h2 className="font-display truncate text-xs uppercase tracking-[0.08em] text-[#f5f5f7]">
+            {localMode ? 'Table Chat' : `Room Chat · ${roomCode}`}
           </h2>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[11px] font-medium text-[#64748B] truncate max-w-[110px]">
-            as {currentDisplayName}
+          <span className="max-w-[96px] truncate text-[11px] font-medium text-[#8b929e]">
+            {currentDisplayName}
           </span>
           {onClose && (
             <button
               type="button"
               onClick={onClose}
               aria-label="Close chat"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 text-[#94A3B8] hover:text-white hover:border-white/25 cursor-pointer"
+              className="inline-flex h-6 w-6 items-center justify-center rounded border border-white/14 text-[#8b929e] hover:text-white cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -143,13 +160,13 @@ export function RoomChatPanel({
       </div>
 
       {/* Messages Feed */}
-      <div ref={scrollRef} className="flex-1 space-y-2.5 overflow-y-auto px-3.5 py-3">
+      <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto px-3 py-2.5">
         {messages.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-center px-4">
-            <SmilePlus className="h-6 w-6 text-[#38BDF8]/70" aria-hidden="true" />
-            <p className="text-xs font-semibold text-[#CBD5E1]">No messages yet</p>
-            <p className="text-[11px] text-[#64748B]">
-              Drop a message or tap <span className="text-white font-semibold">GIF</span> to hype the match.
+          <div className="flex h-full flex-col items-center justify-center gap-1.5 text-center px-4">
+            <SmilePlus className="h-5 w-5 text-[#8b929e]" aria-hidden="true" />
+            <p className="text-xs font-semibold text-[#e2e5ea]">No messages yet</p>
+            <p className="text-[11px] text-[#8b929e]">
+              Send a message or tap <span className="font-semibold text-[#f5f5f7]">GIF</span> to react.
             </p>
           </div>
         ) : (
@@ -158,31 +175,31 @@ export function RoomChatPanel({
             return (
               <div
                 key={msg.id}
-                className={`animate-fade-in flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
+                className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
               >
-                <div className="mb-1 flex items-center gap-1.5 px-1 text-[10px] text-[#64748B]">
-                  <span className={isMine ? 'font-semibold text-[#38BDF8]' : 'font-semibold text-[#CBD5E1]'}>
+                <div className="mb-0.5 flex items-center gap-1 px-1 text-[10px] text-[#8b929e]">
+                  <span className={isMine ? 'font-semibold text-[#d4a84f]' : 'font-semibold text-[#c8cdd6]'}>
                     {msg.displayName}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono-stat">{formatMessageTime(msg.timestamp)}</span>
+                  <span className="font-mono-stat text-[9px]">{formatMessageTime(msg.timestamp)}</span>
                 </div>
                 <div
                   className={`max-w-[85%] overflow-hidden rounded-xl border ${
                     isMine
-                      ? 'border-[#38BDF8]/35 bg-[#111B27] text-white'
-                      : 'border-white/10 bg-[#14161C] text-[#E2E8F0]'
+                      ? 'border-white/20 bg-[#1a1c21] text-[#f5f5f7]'
+                      : 'border-white/10 bg-[#121419] text-[#dce0e6]'
                   }`}
                 >
                   {msg.gifUrl && (
                     <img
                       src={msg.gifUrl}
                       alt={msg.gifTitle || 'Reaction GIF'}
-                      className="block max-h-[140px] w-full object-cover bg-[#050507]"
+                      className="block max-h-[120px] w-full bg-[#07080a] object-cover"
                     />
                   )}
                   {msg.text && (
-                    <p className="px-3 py-2 text-xs leading-relaxed break-words">{msg.text}</p>
+                    <p className="px-2.5 py-1.5 text-xs leading-relaxed break-words">{msg.text}</p>
                   )}
                 </div>
               </div>
@@ -193,29 +210,29 @@ export function RoomChatPanel({
 
       {/* GIF Picker Tray */}
       {gifOpen && (
-        <div className="animate-fade-in border-t border-white/10 bg-[#08090C] p-3 space-y-2.5">
+        <div className="border-t border-white/10 bg-[#090a0d] p-2.5 space-y-2">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#68707d]" aria-hidden="true" />
               <input
                 type="text"
                 value={gifQuery}
                 onChange={(e) => setGifQuery(e.target.value)}
-                placeholder="Filter reactions (six, wicket, boom...)"
+                placeholder="Filter (six, wicket, boom...)"
                 aria-label="Filter GIF reactions"
-                className="h-8 w-full rounded-lg border border-white/10 bg-[#111318] pl-8 pr-2.5 text-xs text-white placeholder-[#64748B] focus:border-[#38BDF8]"
+                className="h-8 w-full rounded-lg border border-white/10 bg-[#121419] pl-7 pr-2 text-xs text-white placeholder-[#68707d] focus:border-white/40"
               />
             </div>
             <button
               type="button"
               onClick={() => setGifOpen(false)}
-              className="h-8 px-2 text-xs font-semibold text-[#94A3B8] hover:text-white cursor-pointer"
+              className="h-8 px-1.5 text-[11px] font-semibold text-[#8b929e] hover:text-white cursor-pointer"
             >
               Close
             </button>
           </div>
 
-          <div className="grid max-h-[148px] grid-cols-4 gap-1.5 overflow-y-auto pr-0.5">
+          <div className="grid max-h-[132px] grid-cols-4 gap-1.5 overflow-y-auto">
             {filteredGifs.map((gif) => (
               <button
                 key={gif.id}
@@ -223,7 +240,7 @@ export function RoomChatPanel({
                 disabled={sending}
                 onClick={() => void sendPayload({ gifUrl: gif.url, gifTitle: gif.title })}
                 aria-label={`Send ${gif.title} GIF`}
-                className="group relative overflow-hidden rounded-lg border border-white/10 bg-[#050507] transition-all hover:border-[#38BDF8] hover:scale-[1.03] cursor-pointer"
+                className="overflow-hidden rounded-md border border-white/10 bg-[#07080a] hover:border-white/50 cursor-pointer"
               >
                 <img
                   src={gif.url}
@@ -234,44 +251,45 @@ export function RoomChatPanel({
             ))}
           </div>
 
-          <form onSubmit={handleSendCustomGif} className="flex gap-1.5">
-            <input
-              type="url"
-              value={customGifUrl}
-              onChange={(e) => setCustomGifUrl(e.target.value)}
-              placeholder="Or paste https://... GIF URL"
-              aria-label="Custom HTTPS GIF URL"
-              className="h-8 flex-1 rounded-lg border border-white/10 bg-[#111318] px-2.5 text-[11px] text-white placeholder-[#64748B] focus:border-[#38BDF8]"
-            />
-            <button
-              type="submit"
-              disabled={sending || !customGifUrl.trim()}
-              className="h-8 rounded-lg bg-white px-2.5 text-[11px] font-bold text-[#050507] disabled:opacity-40 hover:bg-[#E2E8F0] cursor-pointer"
-            >
-              Send GIF
-            </button>
-          </form>
+          {!localMode && (
+            <form onSubmit={handleSendCustomGif} className="flex gap-1.5">
+              <input
+                type="url"
+                value={customGifUrl}
+                onChange={(e) => setCustomGifUrl(e.target.value)}
+                placeholder="Or paste https://... GIF URL"
+                aria-label="Custom HTTPS GIF URL"
+                className="h-7 flex-1 rounded-md border border-white/10 bg-[#121419] px-2 text-[11px] text-white placeholder-[#68707d] focus:border-white/40"
+              />
+              <button
+                type="submit"
+                disabled={sending || !customGifUrl.trim()}
+                className="h-7 rounded-md bg-[#f5f5f7] px-2.5 text-[11px] font-bold text-[#0a0b0d] disabled:opacity-40 cursor-pointer"
+              >
+                Send
+              </button>
+            </form>
+          )}
         </div>
       )}
 
-      {/* Error */}
       {error && (
-        <p className="border-t border-[#F43F5E]/30 bg-[#1B0A10] px-3 py-1.5 text-[11px] text-[#FDA4AF]">
+        <p className="border-t border-white/15 bg-[#1b1414] px-3 py-1.5 text-[11px] text-[#e5a3a3]">
           {error}
         </p>
       )}
 
-      {/* Input Composer */}
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-white/10 bg-[#08090C] p-2.5">
+      {/* Composer */}
+      <form onSubmit={handleSubmit} className="flex items-center gap-1.5 border-t border-white/10 bg-[#090a0d] p-2">
         <button
           type="button"
           onClick={() => setGifOpen((v) => !v)}
           aria-pressed={gifOpen}
           aria-label="Open GIF picker"
-          className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
+          className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2 text-[11px] font-bold cursor-pointer ${
             gifOpen
-              ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#7DD3FC]'
-              : 'border-white/12 bg-[#13151B] text-[#CBD5E1] hover:border-white/30 hover:text-white'
+              ? 'border-white/40 bg-[#1b1e24] text-white'
+              : 'border-white/12 bg-[#121419] text-[#c8cdd6] hover:border-white/30'
           }`}
         >
           <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -286,16 +304,16 @@ export function RoomChatPanel({
             setDraft(e.target.value);
             if (error) setError(null);
           }}
-          placeholder="Message the room..."
+          placeholder="Say something..."
           aria-label="Chat message"
-          className="h-9 flex-1 rounded-lg border border-white/10 bg-[#13151B] px-3 text-xs text-white placeholder-[#64748B] focus:border-[#38BDF8]"
+          className="h-8 flex-1 rounded-lg border border-white/10 bg-[#121419] px-2.5 text-xs text-white placeholder-[#68707d] focus:border-white/40"
         />
 
         <button
           type="submit"
           disabled={sending || !draft.trim()}
           aria-label="Send message"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#050507] transition-all hover:bg-[#E2E8F0] disabled:opacity-35 cursor-pointer"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f5f5f7] text-[#0a0b0d] hover:bg-white disabled:opacity-35 cursor-pointer"
         >
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

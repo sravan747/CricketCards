@@ -10,6 +10,7 @@ import {
   type TurnStateDto,
 } from '../types/api.ts';
 import { ApiClientError, apiClient } from '../services/apiClient.ts';
+import { celebrationService } from '../services/celebrationService.ts';
 
 export interface MatchErrorState {
   message: string;
@@ -56,6 +57,8 @@ export function useMatchController() {
     setSelectedCategory(null);
     setIsLoading(false);
     setError(null);
+    celebrationService.dismissCelebration();
+    celebrationService.stopAudio();
   }, []);
 
   const clearError = useCallback(() => {
@@ -130,8 +133,25 @@ export function useMatchController() {
   const beginRoundOne = useCallback(() => {
     setActiveHand(null);
     setIsDealPreview(false);
-    setIsChooserReady(false);
     setSelectedCategory(null);
+    if (!match) {
+      setIsChooserReady(false);
+      return;
+    }
+    void apiClient
+      .getTurn(match.matchId)
+      .then((turnData) => {
+        setTurn(turnData);
+        setIsChooserReady(true);
+        celebrationService.playCardFlip();
+      })
+      .catch(() => {
+        setIsChooserReady(false);
+      });
+  }, [match]);
+
+  const hideChooserTurn = useCallback(() => {
+    setIsChooserReady(false);
   }, []);
 
   const revealChooserTurn = useCallback(async (): Promise<void> => {
@@ -144,6 +164,7 @@ export function useMatchController() {
       const turnData = await apiClient.getTurn(match.matchId);
       setTurn(turnData);
       setIsChooserReady(true);
+      celebrationService.playCardFlip();
     } catch (err) {
       setError(toMatchError(err));
     } finally {
@@ -158,6 +179,7 @@ export function useMatchController() {
       setSelectedCategory(categoryToPlay);
       setIsLoading(true);
       setError(null);
+      celebrationService.playCardFlip();
 
       try {
         const result = await apiClient.playRound(match.matchId, categoryToPlay);
@@ -171,11 +193,17 @@ export function useMatchController() {
                 ...prev,
                 status: result.nextStatus,
                 standings: result.updatedStandings,
+                tiePotCount: result.tiePotAfterRound ?? prev.tiePotCount,
                 lastRoundResult: result,
                 roundHistory: [...prev.roundHistory, result],
               }
             : prev,
         );
+        if (result.celebration) {
+          celebrationService.handleServerEvent(result.celebration, {
+            isTableWideEvent: true,
+          });
+        }
       } catch (err) {
         setSelectedCategory(null);
         setError(toMatchError(err));
@@ -193,16 +221,31 @@ export function useMatchController() {
 
     try {
       const nextSnapshot = await apiClient.continueMatch(match.matchId);
+      if (nextSnapshot.status !== MatchStatus.COMPLETED) {
+        // Cut off previous round audio cleanly so it never bleeds into the next round
+        celebrationService.stopAudio();
+        celebrationService.dismissCelebration();
+      }
       setMatch(nextSnapshot);
-      setTurn(null);
       setRoundResult(null);
-      setIsChooserReady(false);
       setSelectedCategory(null);
 
       if (nextSnapshot.status === MatchStatus.COMPLETED) {
+        setTurn(null);
+        setIsChooserReady(false);
         const result = await apiClient.getResult(nextSnapshot.matchId);
         setFinalResult(result);
         return 'result';
+      }
+
+      // Immediately load next player's stats into the always-visible bottom dock
+      try {
+        const nextTurn = await apiClient.getTurn(nextSnapshot.matchId);
+        setTurn(nextTurn);
+        setIsChooserReady(true);
+      } catch {
+        setTurn(null);
+        setIsChooserReady(false);
       }
 
       return 'match';
@@ -234,6 +277,7 @@ export function useMatchController() {
     openDealtHand,
     closeDealtHand,
     beginRoundOne,
+    hideChooserTurn,
     revealChooserTurn,
     submitCategory,
     continueAfterReveal,

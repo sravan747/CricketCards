@@ -6,6 +6,7 @@ import {
   getPlayerById,
   getPlayerImageCredits,
   getPlayerPools,
+  getTeamsOverview,
   listPlayers,
 } from './server/dataset.ts';
 import { GameEngineError, gameEngine } from './server/gameEngine.ts';
@@ -55,7 +56,12 @@ function createApiRouter(): express.Router {
     const search = typeof req.query.search === 'string' ? req.query.search : undefined;
     const country = typeof req.query.country === 'string' ? req.query.country : undefined;
     const pool = typeof req.query.pool === 'string' ? req.query.pool : undefined;
-    res.json(listPlayers({ search, country, pool }));
+    const gender = typeof req.query.gender === 'string' ? req.query.gender : undefined;
+    res.json(listPlayers({ search, country, pool, gender }));
+  });
+
+  router.get('/teams', (_req: Request, res: Response) => {
+    res.json(getTeamsOverview());
   });
 
   router.get('/players/:id', (req: Request, res: Response) => {
@@ -76,7 +82,7 @@ function createApiRouter(): express.Router {
     res.json(getPlayerImageCredits());
   });
 
-  // Real-time Rooms API (Create / Join / Pool Selection / Local Seats / SSE)
+  // Real-time Rooms API (Create / Join / Settings / Kick / Local Seats / SSE)
   router.post('/rooms', (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = req.body as Record<string, unknown> | undefined;
@@ -84,6 +90,10 @@ function createApiRouter(): express.Router {
         hostName: body?.hostName,
         poolId: body?.poolId,
         maxPlayers: body?.maxPlayers,
+        gameMode: body?.gameMode,
+        cardsPerPlayer: body?.cardsPerPlayer,
+        maxRounds: body?.maxRounds,
+        balanceShuffle: body?.balanceShuffle,
       });
       res.status(201).json(created);
     } catch (err) {
@@ -124,6 +134,24 @@ function createApiRouter(): express.Router {
     }
   });
 
+  router.delete(
+    '/rooms/:code/members/:participantId',
+    (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const body = req.body as Record<string, unknown> | undefined;
+        const hostToken = req.header('x-player-token') ?? body?.seatToken;
+        const room = roomManager.removeMember(
+          String(req.params.code ?? ''),
+          hostToken,
+          String(req.params.participantId ?? ''),
+        );
+        res.json(room);
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
   router.patch('/rooms/:code/pool', (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = req.body as Record<string, unknown> | undefined;
@@ -133,6 +161,12 @@ function createApiRouter(): express.Router {
         hostToken,
         body?.poolId,
         body?.maxPlayers,
+        {
+          gameMode: body?.gameMode,
+          cardsPerPlayer: body?.cardsPerPlayer,
+          maxRounds: body?.maxRounds,
+          balanceShuffle: body?.balanceShuffle,
+        },
       );
       res.json(room);
     } catch (err) {
@@ -213,7 +247,13 @@ function createApiRouter(): express.Router {
   router.post('/matches', (req: Request, res: Response, next: NextFunction) => {
     try {
       const body = req.body as Record<string, unknown> | undefined;
-      const snapshot = gameEngine.createMatch(body?.participantNames, { poolId: body?.poolId });
+      const snapshot = gameEngine.createMatch(body?.participantNames, {
+        poolId: body?.poolId,
+        gameMode: body?.gameMode,
+        cardsPerPlayer: body?.cardsPerPlayer,
+        maxRounds: body?.maxRounds,
+        balanceShuffle: body?.balanceShuffle,
+      });
       res.status(201).json(snapshot);
     } catch (err) {
       next(err);
@@ -256,6 +296,7 @@ function createApiRouter(): express.Router {
       const matchId = String(req.params.matchId ?? '');
       const body = req.body as Record<string, unknown> | undefined;
       const result = gameEngine.playRound(matchId, body?.category);
+      roomManager.emitCelebration(matchId, result.celebration);
       roomManager.notifyMatchUpdated(matchId);
       res.json(result);
     } catch (err) {
@@ -347,12 +388,23 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     const info = getDatasetInfo();
     console.log(
       `Cricket Card Battle server listening on http://0.0.0.0:${PORT} (${info.playerCount} real T20I players loaded, latest match ${info.latestMatchDate})`,
     );
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`${signal} received, closing HTTP server cleanly...`);
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 void startServer();

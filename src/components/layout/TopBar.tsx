@@ -25,7 +25,11 @@ export function TopBar({ currentPage, onNavigate, hasActiveMatch }: TopBarProps)
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050507]/85 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b border-white/10 ${
+        currentPage === 'match' ? 'bg-[#0e0e10]' : 'bg-[#050507]'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
         {/* Left: Brand Wordmark with red cricket seam icon */}
         <button

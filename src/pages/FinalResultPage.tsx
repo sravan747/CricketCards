@@ -1,19 +1,31 @@
-import { Trophy } from 'lucide-react';
 import type { FinalResultDto } from '../types/api.ts';
 import type { AppPage } from '../types/game.ts';
+import { CelebrationControls } from '../components/celebration/CelebrationControls.tsx';
+import { TrophyVisual } from '../components/celebration/TrophyVisual.tsx';
 import { Button } from '../components/common/Button.tsx';
 import { EmptyState } from '../components/common/EmptyState.tsx';
 import { MatchHistoryTable } from '../components/game/MatchHistoryTable.tsx';
-import { WinnerBurst } from '../components/game/WinnerBurst.tsx';
 
 interface FinalResultPageProps {
   result: FinalResultDto | null;
+  reduceMotion?: boolean;
   onPlayAgain: () => void;
   onNavigate: (page: AppPage) => void;
 }
 
+const VICTORY_CONFETTI = Array.from({ length: 24 }, (_, i) => ({
+  id: i,
+  left: `${4 + ((i * 4.1) % 92)}%`,
+  dx: `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 5) * 16)}px`,
+  rot: `${(i % 2 === 0 ? 1 : -1) * (300 + (i % 4) * 110)}deg`,
+  delay: `${(i % 8) * 0.09}s`,
+  dur: `${2.2 + (i % 3) * 0.4}s`,
+  color: i % 3 === 0 ? '#D4A84F' : i % 3 === 1 ? '#F5F5F7' : '#8B929E',
+}));
+
 export function FinalResultPage({
   result,
+  reduceMotion = false,
   onPlayAgain,
   onNavigate,
 }: FinalResultPageProps) {
@@ -28,72 +40,105 @@ export function FinalResultPage({
   }
 
   const championNames = result.winners.map((w) => w.displayName).join(' & ');
+  const isLastStanding = result.gameMode === 'LAST_STANDING';
 
   return (
-    <div className="animate-rise-in space-y-10">
-      {/* Winner Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#38BDF8]/50 bg-gradient-to-br from-[#0D3828] via-[#0D131D] to-[#050507] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:p-10">
-        <WinnerBurst variant={result.isJointChampions ? 'tie' : 'win'} />
-        <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-3">
-            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#FCD34D]">
-              <Trophy className="animate-trophy-pop h-5 w-5 text-[#F59E0B]" aria-hidden="true" />
-              {result.isJointChampions
-                ? 'Joint Champions'
-                : result.decidedInSuddenDeath
-                  ? 'Sudden Death Champion'
-                  : 'Match Champion'}
-            </p>
-            <h1 className="font-display text-balance text-5xl uppercase leading-none text-[#F8FAFC] sm:text-7xl">
-              {championNames}
-            </h1>
-            <p className="text-sm text-[#E2E8F0]">
-              {result.totalRegulationRoundsPlayed} regulation rounds
-              {result.totalSuddenDeathRoundsPlayed > 0 && (
-                <>
-                  <span aria-hidden="true" className="mx-2 text-[#334155]">·</span>
-                  <span>
-                    {result.totalSuddenDeathRoundsPlayed}{' '}
-                    {result.totalSuddenDeathRoundsPlayed === 1
-                      ? 'sudden-death round'
-                      : 'sudden-death rounds'}
-                  </span>
-                </>
-              )}
-            </p>
-          </div>
+    <div className="animate-rise-in space-y-8">
+      {/* Champion Victory Celebration Seated on the Same Full-Size Card Table */}
+      <div className="ccb-table-rail">
+        <section className="ccb-table-mat ccb-table-mat-win flex min-h-[396px] flex-col items-center justify-center px-6 py-10 sm:min-h-[420px] sm:px-10">
+          <div aria-hidden="true" className="ccb-semicircle-arc" />
+          <div aria-hidden="true" className="ccb-table-ring" />
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Button size="lg" onClick={onPlayAgain}>
-              Play Again
-            </Button>
-            <Button variant="secondary" size="lg" onClick={() => onNavigate('home')}>
-              Return Home
-            </Button>
-          </div>
-        </div>
-      </section>
+          {!reduceMotion && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              {VICTORY_CONFETTI.map((piece) => (
+                <span
+                  key={piece.id}
+                  style={{
+                    left: piece.left,
+                    top: '-10px',
+                    backgroundColor: piece.color,
+                    ['--confetti-dx' as string]: piece.dx,
+                    ['--confetti-rot' as string]: piece.rot,
+                    ['--confetti-delay' as string]: piece.delay,
+                    ['--confetti-dur' as string]: piece.dur,
+                  }}
+                  className="animate-confetti-fall absolute h-2.5 w-1.5 rounded-[1px]"
+                />
+              ))}
+            </div>
+          )}
 
-      {/* Final Standings & Winner Stats */}
+          <div className="relative z-10 flex w-full max-w-4xl flex-col items-center gap-6 text-center">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="animate-win-ring absolute -inset-4 rounded-full border border-[#d4a84f]/35"
+              />
+              <TrophyVisual isJoint={result.isJointChampions} />
+            </div>
+
+            <div className="space-y-2">
+              <p className="font-mono-stat text-xs font-semibold uppercase tracking-[0.14em] text-[#8b929e]">
+                {result.isJointChampions
+                  ? 'Joint Champions'
+                  : result.decidedInSuddenDeath
+                    ? 'Sudden Death Champion'
+                    : isLastStanding
+                      ? 'Last Player Standing'
+                      : 'Match Champion'}
+              </p>
+              <h1 className="font-display text-balance text-4xl uppercase leading-none text-[#d4a84f] sm:text-6xl">
+                {championNames}
+              </h1>
+              <p className="text-sm text-[#c8cdd6]">
+                {result.totalRegulationRoundsPlayed} rounds played
+                {result.totalSuddenDeathRoundsPlayed > 0 && (
+                  <>
+                    <span aria-hidden="true" className="mx-2 text-white/25">·</span>
+                    <span>
+                      {result.totalSuddenDeathRoundsPlayed} sudden-death{' '}
+                      {result.totalSuddenDeathRoundsPlayed === 1 ? 'round' : 'rounds'}
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <CelebrationControls compact />
+              <Button size="lg" onClick={onPlayAgain}>
+                Play Again
+              </Button>
+              <Button variant="secondary" size="lg" onClick={() => onNavigate('home')}>
+                Return Home
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Final Standings & Winning Categories */}
       <section className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#F8FAFC]/12 bg-[#0C0D10] overflow-hidden lg:col-span-7">
-          <div className="border-b border-[#F8FAFC]/10 px-5 py-3.5">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">Final Standings</h2>
+        <div className="ccb-reveal-left overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12] lg:col-span-7">
+          <div className="border-b border-white/10 px-5 py-3.5">
+            <h2 className="font-display text-xl uppercase leading-none text-white">Final Standings</h2>
           </div>
-          <div className="divide-y divide-[#F8FAFC]/8">
+          <div className="divide-y divide-white/[0.08]">
             {result.finalStandings.map((standing, idx) => {
               const isWinner = result.winnerParticipantIds.includes(standing.participantId);
               return (
                 <div
                   key={standing.participantId}
                   className={`flex items-center justify-between gap-4 px-5 py-4 ${
-                    isWinner ? 'bg-[#083424]' : ''
+                    isWinner ? 'bg-[#171206]' : ''
                   }`}
                 >
                   <div className="flex items-baseline gap-3 min-w-0">
                     <span className="font-mono-stat text-sm text-[#64748B]">{idx + 1}.</span>
                     <div className="min-w-0">
-                      <p className="truncate text-base font-semibold text-[#F8FAFC]">
+                      <p className="truncate text-base font-semibold text-white">
                         {standing.displayName}
                       </p>
                       <p className="text-xs text-[#94A3B8]">
@@ -102,13 +147,23 @@ export function FinalResultPage({
                             ? 'Joint champion'
                             : 'Champion'
                           : standing.isEliminated
-                            ? 'Eliminated before sudden death'
+                            ? 'Eliminated'
                             : 'Finalist'}
+                        {isLastStanding && (
+                          <>
+                            <span aria-hidden="true" className="mx-1.5 text-white/25">·</span>
+                            <span className="font-mono-stat">{standing.remainingCards} cards</span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="font-mono-stat text-2xl font-bold text-[#FCD34D]">
+                    <span
+                      className={`font-mono-stat text-2xl font-bold ${
+                        isWinner ? 'text-[#FCD34D]' : 'text-white'
+                      }`}
+                    >
                       {standing.score}
                     </span>
                     <span className="ml-1 text-xs text-[#64748B]">pts</span>
@@ -119,16 +174,16 @@ export function FinalResultPage({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#F8FAFC]/12 bg-[#0C0D10] p-5 lg:col-span-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">Winning Categories</h2>
-          <div className="divide-y divide-[#F8FAFC]/8">
+        <div className="ccb-reveal-right space-y-4 rounded-2xl border border-white/10 bg-[#0d0f12] p-5 lg:col-span-5">
+          <h2 className="font-display text-xl uppercase leading-none text-white">Winning Categories</h2>
+          <div className="divide-y divide-white/[0.08]">
             {result.winningCategories.map((item) => (
               <div
                 key={`${item.phase}-${item.roundNumber}`}
                 className="flex items-center justify-between gap-3 py-2.5 text-sm"
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-[#F8FAFC]">{item.categoryLabel}</p>
+                  <p className="truncate font-medium text-white">{item.categoryLabel}</p>
                   <p className="text-xs text-[#64748B]">
                     {item.phase === 'SUDDEN_DEATH' ? 'Sudden Death' : `Round ${item.roundNumber}`}
                     <span aria-hidden="true" className="mx-1.5">·</span>
@@ -144,7 +199,9 @@ export function FinalResultPage({
         </div>
       </section>
 
-      <MatchHistoryTable history={result.roundHistory} />
+      <div className="ccb-reveal">
+        <MatchHistoryTable history={result.roundHistory} />
+      </div>
     </div>
   );
 }

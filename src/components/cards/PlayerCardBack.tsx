@@ -1,73 +1,117 @@
-import { useState } from 'react';
-
 interface PlayerCardBackProps {
   ownerName: string;
   remainingCards?: number;
   score?: number;
   compact?: boolean;
+  mini?: boolean;
   isChooser?: boolean;
 }
-
-const CARD_BACK_IMAGE = '/src/assets/images/card_back_texture_1798717430268.jpg';
 
 export function PlayerCardBack({
   ownerName,
   remainingCards,
   score,
   compact = false,
+  mini = false,
   isChooser = false,
 }: PlayerCardBackProps) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const stackLayers = typeof remainingCards === 'number' ? Math.min(3, Math.max(0, remainingCards - 1)) : 2;
+  const stackLayers =
+    typeof remainingCards === 'number'
+      ? Math.min(mini ? 1 : 2, Math.max(0, remainingCards - 1))
+      : mini
+        ? 0
+        : 1;
+
+  const widthClass = mini
+    ? 'w-[56px] sm:w-[64px]'
+    : compact
+      ? 'w-[88px] sm:w-[98px]'
+      : 'w-[144px] sm:w-[158px]';
 
   return (
-    <div className={`relative mx-auto ${compact ? 'w-[110px]' : 'w-[228px]'}`}>
-      {/* Subtle stacked deck layers behind top card */}
+    <div className={`relative mx-auto ${widthClass}`}>
       {stackLayers >= 2 && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-xl border border-white/10 bg-[#050507]"
+          className="absolute inset-0 translate-x-[4px] translate-y-[4px] rounded-xl border border-white/10 bg-[#08090c]"
         />
       )}
       {stackLayers >= 1 && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] rounded-xl border border-white/12 bg-[#0C0D10]"
+          className="absolute inset-0 translate-x-[2px] translate-y-[2px] rounded-xl border border-white/14 bg-[#0f1115]"
         />
       )}
 
       <div
-        className={`relative aspect-[3/4] w-full overflow-hidden rounded-xl border bg-[#0C0D10] shadow-[0_16px_38px_rgba(0,0,0,0.68)] ${
-          isChooser ? 'border-[#38BDF8] shadow-[0_0_24px_rgba(56,189,248,0.28)]' : 'border-white/15'
+        aria-label={`Sravan face-down card stack for ${ownerName}`}
+        className={`ccb-sravan-back relative aspect-[5/7] w-full overflow-hidden rounded-xl border shadow-[0_8px_18px_rgba(0,0,0,0.55)] ${
+          isChooser ? 'border-[#d4a84f]/75' : 'border-white/18'
         }`}
       >
-        {!imageFailed ? (
-          <img
-            src={CARD_BACK_IMAGE}
-            alt={`Face-down card stack for ${ownerName}`}
-            referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover grayscale contrast-[1.12] brightness-90"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_center,#171C28_0%,#050507_74%)]"
-          >
-            <div className="h-14 w-14 rounded-full border border-[#38BDF8]/40" />
+        {/* Minimal embossed frame with SRAVAN wordmark */}
+        <div
+          aria-hidden="true"
+          className={`absolute flex flex-col items-center justify-center rounded-lg border ${
+            mini ? 'inset-1' : 'inset-1.5'
+          } ${isChooser ? 'border-[#d4a84f]/35' : 'border-white/12'}`}
+        >
+          {!mini && (
+            <>
+              <span className="absolute left-1.5 top-1 font-mono-stat text-[7px] font-bold tracking-[0.08em] text-white/40">
+                SC
+              </span>
+              <span className="absolute bottom-1 right-1.5 rotate-180 font-mono-stat text-[7px] font-bold tracking-[0.08em] text-white/40">
+                SC
+              </span>
+            </>
+          )}
+
+          <div className="flex flex-col items-center justify-center">
+            <span
+              className={`inline-block rounded-full border ${
+                isChooser ? 'border-[#d4a84f]/65' : 'border-white/25'
+              } ${mini ? 'mb-0.5 h-1.5 w-1.5' : 'mb-1.5 h-3.5 w-3.5'}`}
+            />
+            <span
+              className={`font-display select-none uppercase leading-none text-[#f5f5f7] ${
+                mini
+                  ? 'text-[9px] tracking-[0.1em]'
+                  : compact
+                    ? 'text-[12px] tracking-[0.16em]'
+                    : 'text-[17px] tracking-[0.2em]'
+              }`}
+            >
+              SRAVAN
+            </span>
+            {!mini && (
+              <span
+                className={`mt-1 h-[1px] ${
+                  isChooser ? 'bg-[#d4a84f]/60' : 'bg-white/25'
+                } ${compact ? 'w-8' : 'w-12'}`}
+              />
+            )}
+          </div>
+        </div>
+
+        {!mini && (
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08090c] via-[#08090c]/90 to-transparent px-1.5 pb-1.5 pt-4 text-center">
+            <p
+              className={`font-display truncate uppercase leading-tight text-[#f5f5f7] ${
+                compact ? 'text-[10px]' : 'text-xs'
+              }`}
+            >
+              {ownerName}
+            </p>
+            {(typeof remainingCards === 'number' || typeof score === 'number') && (
+              <p className="font-mono-stat text-[9px] text-[#d4a84f]">
+                {typeof remainingCards === 'number' ? `${remainingCards}c` : ''}
+                {typeof remainingCards === 'number' && typeof score === 'number' ? ' · ' : ''}
+                {typeof score === 'number' ? `${score}p` : ''}
+              </p>
+            )}
           </div>
         )}
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#030305]/95 via-[#030305]/80 to-transparent px-2.5 pb-2.5 pt-7 text-center">
-          <p className={`truncate font-semibold text-[#F8FAFC] ${compact ? 'text-xs' : 'text-sm'}`}>
-            {ownerName}
-          </p>
-          <p className="font-mono-stat text-[11px] text-[#FCD34D]">
-            {typeof score === 'number' ? `${score} pts` : ''}
-            {typeof score === 'number' && typeof remainingCards === 'number' ? ' · ' : ''}
-            {typeof remainingCards === 'number' ? `${remainingCards} left` : ''}
-          </p>
-        </div>
       </div>
     </div>
   );

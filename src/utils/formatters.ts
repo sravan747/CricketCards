@@ -63,12 +63,16 @@ export function formatRoundLabel(
   maxRegulationRounds: number,
   suddenDeathRound: number,
   maxSuddenDeathRounds: number,
+  gameMode?: string,
 ): string {
   if (phase === 'SUDDEN_DEATH') {
     return `Sudden Death ${suddenDeathRound} of ${maxSuddenDeathRounds}`;
   }
   if (phase === 'COMPLETED') {
     return 'Match Complete';
+  }
+  if (gameMode === 'LAST_STANDING' && maxRegulationRounds <= 0) {
+    return `Round ${regulationRound} · Last Standing`;
   }
   return `Round ${regulationRound} of ${maxRegulationRounds}`;
 }

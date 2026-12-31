@@ -136,6 +136,7 @@ test('RoundResultView renders side-by-side revealed cards, award, and Next Round
         matchId: 'm-1',
         roundNumber: 1,
         phase: MatchPhase.REGULATION,
+        gameMode: 'FIXED_ROUNDS',
         regulationRound: 1,
         suddenDeathRound: 0,
         chooserParticipantId: 'p-1',
@@ -156,6 +157,8 @@ test('RoundResultView renders side-by-side revealed cards, award, and Next Round
             categoryValueDisplay: '4,545',
             isBestValue: true,
             pointsAwarded: 3,
+            cardsDelta: -1,
+            sentToBottomOfWinner: false,
           },
           {
             participantId: 'p-2',
@@ -165,15 +168,36 @@ test('RoundResultView renders side-by-side revealed cards, award, and Next Round
             categoryValueDisplay: '4,345',
             isBestValue: false,
             pointsAwarded: 0,
+            cardsDelta: -1,
+            sentToBottomOfWinner: false,
           },
         ],
         updatedStandings: [
           { participantId: 'p-1', seatIndex: 0, displayName: 'Maya', score: 3, remainingCards: 9, inSuddenDeath: false, isEliminated: false },
           { participantId: 'p-2', seatIndex: 1, displayName: 'Liam', score: 0, remainingCards: 9, inSuddenDeath: false, isEliminated: false },
         ],
+        cardsWon: 0,
+        tiePotAfterRound: 0,
+        eliminatedParticipantIds: [],
+        nextChooserParticipantId: 'p-1',
         nextStatus: MatchStatus.ROUND_REVEALED,
         nextActionHint: 'CONTINUE_TO_NEXT_ROUND',
         summaryText: 'Maya wins Round 1 on Runs (4,545) and earns 3 points.',
+        celebration: {
+          eventId: 'm-1-r1-ROUND_WIN',
+          eventType: 'ROUND_WIN',
+          matchId: 'm-1',
+          roundNumber: 1,
+          winnerParticipantIds: ['p-1'],
+          winnerDisplayNames: ['Maya'],
+          pointsAwarded: 3,
+          cardsWon: 0,
+          categoryLabel: 'Runs',
+          bestValueDisplay: '4,545',
+          isSuddenDeath: false,
+          isMatchWin: false,
+          timestamp: '2026-12-31T00:00:00Z',
+        },
       }}
       onContinue={() => {}}
       isContinuing={false}
@@ -208,14 +232,15 @@ test('FinalResultPage renders joint champions and final scores', () => {
     <FinalResultPage
       result={{
         matchId: 'm-1',
+        gameMode: 'FIXED_ROUNDS',
         isJointChampions: true,
         decidedInSuddenDeath: true,
         totalRegulationRoundsPlayed: 8,
         totalSuddenDeathRoundsPlayed: 2,
         winnerParticipantIds: ['p-1', 'p-2'],
         winners: [
-          { participantId: 'p-1', displayName: 'Maya', finalScore: 14, roundWins: 4, roundTies: 2 },
-          { participantId: 'p-2', displayName: 'Liam', finalScore: 14, roundWins: 4, roundTies: 2 },
+          { participantId: 'p-1', displayName: 'Maya', finalScore: 14, remainingCards: 0, roundWins: 4, roundTies: 2 },
+          { participantId: 'p-2', displayName: 'Liam', finalScore: 14, remainingCards: 0, roundWins: 4, roundTies: 2 },
         ],
         finalStandings: [
           { participantId: 'p-1', seatIndex: 0, displayName: 'Maya', score: 14, remainingCards: 0, inSuddenDeath: true, isEliminated: false },

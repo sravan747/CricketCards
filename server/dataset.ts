@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type {
+  CricketGender,
   DatasetInfo,
+  InternationalTeamEntry,
+  IplTeamEntry2026,
   PlayerDatasetFile,
   PlayerImageDatasetFile,
   PlayerImageMetadata,
@@ -13,17 +16,27 @@ import type {
 
 const DATASET_BASE_DIR = path.resolve(process.cwd(), 'server', 'data');
 const DATASET_PATH = path.resolve(DATASET_BASE_DIR, 'players.t20i.json');
+const MEN_FULL_PATH = path.resolve(DATASET_BASE_DIR, 'players-men-t20i.json');
+const WOMEN_FULL_PATH = path.resolve(DATASET_BASE_DIR, 'players-women-t20i.json');
+const IMAGES_META_PATH = path.resolve(DATASET_BASE_DIR, 'player-image-metadata.json');
 const IMAGES_PATH = path.resolve(DATASET_BASE_DIR, 'player-images.json');
 const POOLS_PATH = path.resolve(DATASET_BASE_DIR, 'player-pools.json');
+const TEAMS_INTL_PATH = path.resolve(DATASET_BASE_DIR, 'teams-international.json');
+const TEAMS_IPL_PATH = path.resolve(DATASET_BASE_DIR, 'teams-ipl-2026.json');
 
-if (!DATASET_PATH.startsWith(DATASET_BASE_DIR + path.sep)) {
-  throw new Error('Dataset path resolved outside server/data.');
-}
-if (!IMAGES_PATH.startsWith(DATASET_BASE_DIR + path.sep)) {
-  throw new Error('Image metadata path resolved outside server/data.');
-}
-if (!POOLS_PATH.startsWith(DATASET_BASE_DIR + path.sep)) {
-  throw new Error('Pools metadata path resolved outside server/data.');
+for (const candidate of [
+  DATASET_PATH,
+  MEN_FULL_PATH,
+  WOMEN_FULL_PATH,
+  IMAGES_META_PATH,
+  IMAGES_PATH,
+  POOLS_PATH,
+  TEAMS_INTL_PATH,
+  TEAMS_IPL_PATH,
+]) {
+  if (!candidate.startsWith(DATASET_BASE_DIR + path.sep)) {
+    throw new Error('Dataset path resolved outside server/data.');
+  }
 }
 
 function isSafeHttpsUrl(value: unknown, requiredPrefix?: string): value is string {
@@ -44,9 +57,10 @@ const imagesById = new Map<string, PlayerImageMetadata>();
 let imageDatasetSource = 'Wikimedia Commons via Wikidata P18';
 let imageDatasetGeneratedAt = '';
 
-if (fs.existsSync(IMAGES_PATH)) {
+const chosenImagesPath = fs.existsSync(IMAGES_META_PATH) ? IMAGES_META_PATH : IMAGES_PATH;
+if (fs.existsSync(chosenImagesPath)) {
   try {
-    const rawImages = fs.readFileSync(IMAGES_PATH, 'utf8');
+    const rawImages = fs.readFileSync(chosenImagesPath, 'utf8');
     const parsedImages = JSON.parse(rawImages) as PlayerImageDatasetFile;
     if (typeof parsedImages.source === 'string') {
       imageDatasetSource = parsedImages.source;
@@ -75,22 +89,67 @@ if (fs.existsSync(IMAGES_PATH)) {
       }
     }
   } catch (err) {
-    console.warn('Could not load player-images.json; falling back to initials.', err);
+    console.warn('Could not load player image metadata; falling back to initials.', err);
   }
 }
 
-const playersList: readonly PlayerRecord[] = Object.freeze(
-  parsed.players.map((player) =>
-    Object.freeze({
-      ...player,
-      image: imagesById.get(player.id) ?? null,
-    }),
-  ),
-);
+function attachImages(list: readonly PlayerRecord[]): readonly PlayerRecord[] {
+  return Object.freeze(
+    list.map((player) =>
+      Object.freeze({
+        ...player,
+        image: imagesById.get(player.id) ?? null,
+      }),
+    ),
+  );
+}
 
+// Curated game-ready Men's T20I deck (backward-compatible default)
+const playersList: readonly PlayerRecord[] = attachImages(parsed.players);
+
+// Full separate Men's and Women's T20I datasets (never mixed!)
+let menAllPlayers: readonly PlayerRecord[] = playersList;
+let menLatestMatchDate = parsed.latestMatchDate;
+if (fs.existsSync(MEN_FULL_PATH)) {
+  try {
+    const menFullParsed = JSON.parse(fs.readFileSync(MEN_FULL_PATH, 'utf8')) as PlayerDatasetFile;
+    if (Array.isArray(menFullParsed.players) && menFullParsed.players.length > 0) {
+      menAllPlayers = attachImages(menFullParsed.players);
+      menLatestMatchDate = menFullParsed.latestMatchDate || menLatestMatchDate;
+    }
+  } catch (err) {
+    console.warn('Could not load players-men-t20i.json; using curated Men deck.', err);
+  }
+}
+
+let womenAllPlayers: readonly PlayerRecord[] = Object.freeze([]);
+let womenLatestMatchDate = '';
+if (fs.existsSync(WOMEN_FULL_PATH)) {
+  try {
+    const womenFullParsed = JSON.parse(
+      fs.readFileSync(WOMEN_FULL_PATH, 'utf8'),
+    ) as PlayerDatasetFile;
+    if (Array.isArray(womenFullParsed.players) && womenFullParsed.players.length > 0) {
+      womenAllPlayers = attachImages(womenFullParsed.players);
+      womenLatestMatchDate = womenFullParsed.latestMatchDate || '';
+    }
+  } catch (err) {
+    console.warn('Could not load players-women-t20i.json.', err);
+  }
+}
+
+// Lookup maps strictly keyed by unique prefixed player ID (t20i-* vs wt20i-*)
 const playersById = new Map<string, PlayerRecord>();
-for (const player of playersList) {
+for (const player of menAllPlayers) {
   playersById.set(player.id, player);
+}
+for (const player of womenAllPlayers) {
+  playersById.set(player.id, player);
+}
+for (const player of playersList) {
+  if (!playersById.has(player.id)) {
+    playersById.set(player.id, player);
+  }
 }
 
 interface RawPoolEntry {
@@ -98,6 +157,7 @@ interface RawPoolEntry {
   label: string;
   shortLabel: string;
   description: string;
+  gender?: CricketGender;
   playerIds: string[];
 }
 
@@ -106,7 +166,14 @@ interface RawPoolsFile {
   pools: Record<PlayerPoolId, RawPoolEntry>;
 }
 
-const POOL_ORDER: readonly PlayerPoolId[] = ['ALL', 'ALL_MIX', 'IPL', 'WORLD_CUP', 'INDIA'];
+const POOL_ORDER: readonly PlayerPoolId[] = [
+  'ALL',
+  'WORLD_CUP',
+  'ALL_MIX',
+  'IPL',
+  'INDIA',
+  'WOMEN_T20I',
+];
 const poolPlayerIds = new Map<PlayerPoolId, Set<string>>();
 const poolInfoMap = new Map<PlayerPoolId, PlayerPoolInfo>();
 
@@ -143,6 +210,7 @@ if (fs.existsSync(POOLS_PATH)) {
       const entry = parsedPools.pools?.[poolId];
       if (!entry) continue;
       const validIds = new Set(entry.playerIds.filter((id) => playersById.has(id)));
+      if (validIds.size < 6) continue;
       poolPlayerIds.set(poolId, validIds);
       const format = computePoolFormat(validIds.size);
       poolInfoMap.set(
@@ -152,6 +220,7 @@ if (fs.existsSync(POOLS_PATH)) {
           label: entry.label,
           shortLabel: entry.shortLabel,
           description: entry.description,
+          gender: entry.gender ?? (poolId === 'WOMEN_T20I' ? 'WOMEN' : 'MEN'),
           playerCount: validIds.size,
           ...format,
         }),
@@ -168,9 +237,10 @@ if (!poolInfoMap.has('ALL')) {
     'ALL',
     Object.freeze({
       id: 'ALL',
-      label: 'All Players',
-      shortLabel: 'All',
+      label: "Men's T20I Legends",
+      shortLabel: "Men's All",
       description: 'Full international T20I deck.',
+      gender: 'MEN',
       playerCount: playersList.length,
       ...computePoolFormat(playersList.length),
     }),
@@ -181,9 +251,63 @@ const poolsList: readonly PlayerPoolInfo[] = Object.freeze(
   POOL_ORDER.map((id) => poolInfoMap.get(id)).filter((x): x is PlayerPoolInfo => Boolean(x)),
 );
 
-const availableCountries: readonly string[] = Object.freeze(
-  Array.from(new Set(playersList.map((p) => p.country))).sort((a, b) => a.localeCompare(b)),
+const menCountries: readonly string[] = Object.freeze(
+  Array.from(new Set(menAllPlayers.map((p) => p.country))).sort((a, b) => a.localeCompare(b)),
 );
+const womenCountries: readonly string[] = Object.freeze(
+  Array.from(new Set(womenAllPlayers.map((p) => p.country))).sort((a, b) => a.localeCompare(b)),
+);
+
+// International teams & separate IPL 2026 franchises
+let internationalTeams: {
+  men: InternationalTeamEntry[];
+  women: InternationalTeamEntry[];
+  menLatestMatchDate: string;
+  womenLatestMatchDate: string;
+} = {
+  men: [],
+  women: [],
+  menLatestMatchDate,
+  womenLatestMatchDate,
+};
+if (fs.existsSync(TEAMS_INTL_PATH)) {
+  try {
+    const rawIntl = JSON.parse(fs.readFileSync(TEAMS_INTL_PATH, 'utf8'));
+    internationalTeams = {
+      men: Array.isArray(rawIntl.men) ? rawIntl.men : [],
+      women: Array.isArray(rawIntl.women) ? rawIntl.women : [],
+      menLatestMatchDate: rawIntl.menLatestMatchDate ?? menLatestMatchDate,
+      womenLatestMatchDate: rawIntl.womenLatestMatchDate ?? womenLatestMatchDate,
+    };
+  } catch (err) {
+    console.warn('Could not load teams-international.json.', err);
+  }
+}
+
+let ipl2026Data: {
+  source: string;
+  sourceUrl: string;
+  note: string;
+  teams: IplTeamEntry2026[];
+} = {
+  source: 'openIPL 2026',
+  sourceUrl: 'https://github.com/sachin-dul/openIPL/tree/main/data/2026',
+  note: 'IPL 2026 franchise data is kept strictly separate from T20I career records.',
+  teams: [],
+};
+if (fs.existsSync(TEAMS_IPL_PATH)) {
+  try {
+    const rawIpl = JSON.parse(fs.readFileSync(TEAMS_IPL_PATH, 'utf8'));
+    ipl2026Data = {
+      source: rawIpl.source ?? ipl2026Data.source,
+      sourceUrl: rawIpl.sourceUrl ?? ipl2026Data.sourceUrl,
+      note: rawIpl.note ?? ipl2026Data.note,
+      teams: Array.isArray(rawIpl.teams) ? rawIpl.teams : [],
+    };
+  } catch (err) {
+    console.warn('Could not load teams-ipl-2026.json.', err);
+  }
+}
 
 const datasetInfo: DatasetInfo = Object.freeze({
   datasetName: parsed.datasetName,
@@ -191,8 +315,11 @@ const datasetInfo: DatasetInfo = Object.freeze({
   sourceUrl: parsed.sourceUrl,
   repositoryUrl: parsed.repositoryUrl,
   upstreamLicense: parsed.upstreamLicense,
-  latestMatchDate: parsed.latestMatchDate,
-  playerCount: playersList.length,
+  latestMatchDate: menLatestMatchDate,
+  playerCount: menAllPlayers.length + womenAllPlayers.length,
+  menTotalPlayers: menAllPlayers.length,
+  womenTotalPlayers: womenAllPlayers.length,
+  verifiedImagesCount: imagesById.size,
 });
 
 export function getDatasetInfo(): DatasetInfo {
@@ -220,7 +347,8 @@ export function getPlayersByPool(poolId: PlayerPoolId): readonly PlayerRecord[] 
   if (!idSet || poolId === 'ALL') {
     return playersList;
   }
-  return playersList.filter((p) => idSet.has(p.id));
+  const sourceList = poolId === 'WOMEN_T20I' ? womenAllPlayers : menAllPlayers;
+  return sourceList.filter((p) => idSet.has(p.id));
 }
 
 export function getPlayerById(id: string): PlayerRecord | null {
@@ -231,6 +359,16 @@ export function getPlayerImage(id: string): PlayerImageMetadata | null {
   return imagesById.get(id) ?? null;
 }
 
+export function getTeamsOverview() {
+  return {
+    men: internationalTeams.men,
+    women: internationalTeams.women,
+    menLatestMatchDate: internationalTeams.menLatestMatchDate,
+    womenLatestMatchDate: internationalTeams.womenLatestMatchDate,
+    ipl2026: ipl2026Data,
+  };
+}
+
 export function getPlayerImageCredits(): {
   source: string;
   generatedAt: string;
@@ -239,7 +377,7 @@ export function getPlayerImageCredits(): {
   credits: Array<PlayerImageMetadata & { playerName: string; country: string }>;
 } {
   const credits: Array<PlayerImageMetadata & { playerName: string; country: string }> = [];
-  for (const player of playersList) {
+  for (const player of playersById.values()) {
     const img = imagesById.get(player.id);
     if (img) {
       credits.push({
@@ -252,34 +390,51 @@ export function getPlayerImageCredits(): {
   return {
     source: imageDatasetSource,
     generatedAt: imageDatasetGeneratedAt,
-    totalPlayers: playersList.length,
+    totalPlayers: menAllPlayers.length + womenAllPlayers.length,
     verifiedImagesCount: credits.length,
     credits,
   };
 }
 
-export function listPlayers(query?: { search?: string; country?: string; pool?: string }): {
+export function listPlayers(query?: {
+  search?: string;
+  country?: string;
+  pool?: string;
+  gender?: string;
+}): {
   players: PlayerSummary[];
   countries: string[];
   pools: PlayerPoolInfo[];
   total: number;
+  gender: CricketGender;
   dataset: DatasetInfo;
 } {
   const searchTerm = (query?.search ?? '').trim().toLowerCase().slice(0, 80);
   const countryFilter = (query?.country ?? '').trim().toLowerCase().slice(0, 60);
   const poolParam = (query?.pool ?? 'ALL').trim().toUpperCase();
-  const activePoolId: PlayerPoolId = isValidPoolId(poolParam) ? poolParam : 'ALL';
-  const poolIds = poolPlayerIds.get(activePoolId);
+  const genderParam = (query?.gender ?? '').trim().toUpperCase();
 
-  const filtered = playersList.filter((player) => {
-    if (activePoolId !== 'ALL' && poolIds && !poolIds.has(player.id)) {
+  // Strictly keep Men's and Women's T20I records separated
+  const activeGender: CricketGender =
+    poolParam === 'WOMEN_T20I' || genderParam === 'WOMEN' ? 'WOMEN' : 'MEN';
+  const baseList = activeGender === 'WOMEN' ? womenAllPlayers : menAllPlayers;
+  const activeCountries = activeGender === 'WOMEN' ? womenCountries : menCountries;
+
+  const activePoolId: PlayerPoolId = isValidPoolId(poolParam) ? poolParam : 'ALL';
+  const applyPoolFilter =
+    activePoolId !== 'ALL' &&
+    !(activeGender === 'WOMEN' && activePoolId === 'WOMEN_T20I' && !query?.pool);
+  const poolIds = applyPoolFilter ? poolPlayerIds.get(activePoolId) : null;
+
+  const filtered = baseList.filter((player) => {
+    if (poolIds && !poolIds.has(player.id)) {
       return false;
     }
     if (countryFilter && countryFilter !== 'all' && player.country.toLowerCase() !== countryFilter) {
       return false;
     }
     if (searchTerm) {
-      const haystack = `${player.name} ${player.country} ${player.countryCode}`.toLowerCase();
+      const haystack = `${player.name} ${player.fullName ?? ''} ${player.country} ${player.countryCode}`.toLowerCase();
       if (!haystack.includes(searchTerm)) {
         return false;
       }
@@ -290,8 +445,10 @@ export function listPlayers(query?: { search?: string; country?: string; pool?: 
   const summaries: PlayerSummary[] = filtered.map((p) => ({
     id: p.id,
     name: p.name,
+    gender: p.gender ?? activeGender,
     country: p.country,
     countryCode: p.countryCode,
+    flag: p.flag,
     role: p.role,
     matches: p.stats.matches,
     runs: p.stats.runs,
@@ -304,9 +461,10 @@ export function listPlayers(query?: { search?: string; country?: string; pool?: 
 
   return {
     players: summaries,
-    countries: [...availableCountries],
+    countries: [...activeCountries],
     pools: [...poolsList],
     total: summaries.length,
+    gender: activeGender,
     dataset: datasetInfo,
   };
 }

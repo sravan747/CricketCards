@@ -1,0 +1,1813 @@
+{
+  "datasetName": "International T20I Teams (Men & Women Separate)",
+  "source": "Official Cricsheet T20I Archives",
+  "generatedAt": "2026-12-31T16:22:21.282142+00:00",
+  "menLatestMatchDate": "2026-12-21",
+  "womenLatestMatchDate": "2026-12-15",
+  "menTeamCount": 110,
+  "womenTeamCount": 90,
+  "men": [
+    {
+      "name": "Pakistan",
+      "code": "PAK",
+      "flag": "🇵🇰",
+      "gender": "MEN",
+      "matches": 290,
+      "totalPlayers": 127,
+      "latestMatchDate": "2026-10-13"
+    },
+    {
+      "name": "India",
+      "code": "IND",
+      "flag": "🇮🇳",
+      "gender": "MEN",
+      "matches": 289,
+      "totalPlayers": 125,
+      "latestMatchDate": "2026-11-01"
+    },
+    {
+      "name": "New Zealand",
+      "code": "NZ",
+      "flag": "🇳🇿",
+      "gender": "MEN",
+      "matches": 268,
+      "totalPlayers": 111,
+      "latestMatchDate": "2026-11-01"
+    },
+    {
+      "name": "West Indies",
+      "code": "WI",
+      "flag": "🏝️",
+      "gender": "MEN",
+      "matches": 249,
+      "totalPlayers": 111,
+      "latestMatchDate": "2026-10-17"
+    },
+    {
+      "name": "England",
+      "code": "ENG",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "gender": "MEN",
+      "matches": 235,
+      "totalPlayers": 115,
+      "latestMatchDate": "2026-12-02"
+    },
+    {
+      "name": "South Africa",
+      "code": "SA",
+      "flag": "🇿🇦",
+      "gender": "MEN",
+      "matches": 234,
+      "totalPlayers": 132,
+      "latestMatchDate": "2026-12-13"
+    },
+    {
+      "name": "Australia",
+      "code": "AUS",
+      "flag": "🇦🇺",
+      "gender": "MEN",
+      "matches": 232,
+      "totalPlayers": 120,
+      "latestMatchDate": "2026-12-02"
+    },
+    {
+      "name": "Sri Lanka",
+      "code": "SL",
+      "flag": "🇱🇰",
+      "gender": "MEN",
+      "matches": 231,
+      "totalPlayers": 110,
+      "latestMatchDate": "2026-10-13"
+    },
+    {
+      "name": "Bangladesh",
+      "code": "BAN",
+      "flag": "🇧🇩",
+      "gender": "MEN",
+      "matches": 205,
+      "totalPlayers": 91,
+      "latestMatchDate": "2026-12-13"
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "ZIM",
+      "flag": "🇿🇼",
+      "gender": "MEN",
+      "matches": 182,
+      "totalPlayers": 86,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Ireland",
+      "code": "IRE",
+      "flag": "🇮🇪",
+      "gender": "MEN",
+      "matches": 153,
+      "totalPlayers": 62,
+      "latestMatchDate": "2026-06-28"
+    },
+    {
+      "name": "Hong Kong",
+      "code": "HKG",
+      "flag": "🇭🇰",
+      "gender": "MEN",
+      "matches": 131,
+      "totalPlayers": 57,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Bahrain",
+      "code": "BHR",
+      "flag": "🇧🇭",
+      "gender": "MEN",
+      "matches": 129,
+      "totalPlayers": 60,
+      "latestMatchDate": "2026-12-19"
+    },
+    {
+      "name": "United Arab Emirates",
+      "code": "UAE",
+      "flag": "🇦🇪",
+      "gender": "MEN",
+      "matches": 128,
+      "totalPlayers": 101,
+      "latestMatchDate": "2026-09-17"
+    },
+    {
+      "name": "Malaysia",
+      "code": "MYS",
+      "flag": "🇲🇾",
+      "gender": "MEN",
+      "matches": 127,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Indonesia",
+      "code": "IDN",
+      "flag": "🇮🇩",
+      "gender": "MEN",
+      "matches": 120,
+      "totalPlayers": 44,
+      "latestMatchDate": "2026-12-14"
+    },
+    {
+      "name": "Netherlands",
+      "code": "NED",
+      "flag": "🇳🇱",
+      "gender": "MEN",
+      "matches": 118,
+      "totalPlayers": 61,
+      "latestMatchDate": "2026-02-18"
+    },
+    {
+      "name": "Nepal",
+      "code": "NEP",
+      "flag": "🇳🇵",
+      "gender": "MEN",
+      "matches": 117,
+      "totalPlayers": 55,
+      "latestMatchDate": "2026-09-26"
+    },
+    {
+      "name": "Uganda",
+      "code": "UGA",
+      "flag": "🇺🇬",
+      "gender": "MEN",
+      "matches": 117,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "Rwanda",
+      "code": "RWA",
+      "flag": "🇷🇼",
+      "gender": "MEN",
+      "matches": 116,
+      "totalPlayers": 31,
+      "latestMatchDate": "2026-09-17"
+    },
+    {
+      "name": "Kenya",
+      "code": "KEN",
+      "flag": "🇰🇪",
+      "gender": "MEN",
+      "matches": 111,
+      "totalPlayers": 52,
+      "latestMatchDate": "2026-09-19"
+    },
+    {
+      "name": "Oman",
+      "code": "OMA",
+      "flag": "🇴🇲",
+      "gender": "MEN",
+      "matches": 107,
+      "totalPlayers": 67,
+      "latestMatchDate": "2026-09-25"
+    },
+    {
+      "name": "Nigeria",
+      "code": "NGA",
+      "flag": "🇳🇬",
+      "gender": "MEN",
+      "matches": 103,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "Namibia",
+      "code": "NAM",
+      "flag": "🇳🇦",
+      "gender": "MEN",
+      "matches": 99,
+      "totalPlayers": 40,
+      "latestMatchDate": "2026-09-04"
+    },
+    {
+      "name": "Scotland",
+      "code": "SCO",
+      "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "gender": "MEN",
+      "matches": 94,
+      "totalPlayers": 67,
+      "latestMatchDate": "2026-04-18"
+    },
+    {
+      "name": "Singapore",
+      "code": "SGP",
+      "flag": "🇸🇬",
+      "gender": "MEN",
+      "matches": 84,
+      "totalPlayers": 73,
+      "latestMatchDate": "2026-12-20"
+    },
+    {
+      "name": "Austria",
+      "code": "AUT",
+      "flag": "🇦🇹",
+      "gender": "MEN",
+      "matches": 82,
+      "totalPlayers": 48,
+      "latestMatchDate": "2026-07-30"
+    },
+    {
+      "name": "Thailand",
+      "code": "THA",
+      "flag": "🇹🇭",
+      "gender": "MEN",
+      "matches": 80,
+      "totalPlayers": 41,
+      "latestMatchDate": "2026-12-21"
+    },
+    {
+      "name": "Malta",
+      "code": "MLT",
+      "flag": "🇲🇹",
+      "gender": "MEN",
+      "matches": 77,
+      "totalPlayers": 55,
+      "latestMatchDate": "2026-05-23"
+    },
+    {
+      "name": "Canada",
+      "code": "CAN",
+      "flag": "🇨🇦",
+      "gender": "MEN",
+      "matches": 75,
+      "totalPlayers": 66,
+      "latestMatchDate": "2026-02-17"
+    },
+    {
+      "name": "Kuwait",
+      "code": "KWT",
+      "flag": "🇰🇼",
+      "gender": "MEN",
+      "matches": 74,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-10-12"
+    },
+    {
+      "name": "Romania",
+      "code": "ROU",
+      "flag": "🇷🇴",
+      "gender": "MEN",
+      "matches": 73,
+      "totalPlayers": 56,
+      "latestMatchDate": "2026-07-30"
+    },
+    {
+      "name": "Tanzania",
+      "code": "TZA",
+      "flag": "🇹🇿",
+      "gender": "MEN",
+      "matches": 73,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-03-28"
+    },
+    {
+      "name": "Germany",
+      "code": "GER",
+      "flag": "🇩🇪",
+      "gender": "MEN",
+      "matches": 70,
+      "totalPlayers": 53,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Qatar",
+      "code": "QAT",
+      "flag": "🇶🇦",
+      "gender": "MEN",
+      "matches": 66,
+      "totalPlayers": 56,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Botswana",
+      "code": "BWA",
+      "flag": "🇧🇼",
+      "gender": "MEN",
+      "matches": 65,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-09-18"
+    },
+    {
+      "name": "Papua New Guinea",
+      "code": "PNG",
+      "flag": "🇵🇬",
+      "gender": "MEN",
+      "matches": 64,
+      "totalPlayers": 37,
+      "latestMatchDate": "2026-05-18"
+    },
+    {
+      "name": "Japan",
+      "code": "JPN",
+      "flag": "🇯🇵",
+      "gender": "MEN",
+      "matches": 60,
+      "totalPlayers": 31,
+      "latestMatchDate": "2026-09-26"
+    },
+    {
+      "name": "Bhutan",
+      "code": "BTN",
+      "flag": "🇧🇹",
+      "gender": "MEN",
+      "matches": 59,
+      "totalPlayers": 35,
+      "latestMatchDate": "2026-12-19"
+    },
+    {
+      "name": "Gibraltar",
+      "code": "GIB",
+      "flag": "🇬🇮",
+      "gender": "MEN",
+      "matches": 57,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "United States of America",
+      "code": "USA",
+      "flag": "🇺🇸",
+      "gender": "MEN",
+      "matches": 57,
+      "totalPlayers": 53,
+      "latestMatchDate": "2026-02-15"
+    },
+    {
+      "name": "Bulgaria",
+      "code": "BGR",
+      "flag": "🇧🇬",
+      "gender": "MEN",
+      "matches": 56,
+      "totalPlayers": 47,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Norway",
+      "code": "NOR",
+      "flag": "🇳🇴",
+      "gender": "MEN",
+      "matches": 56,
+      "totalPlayers": 46,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Sierra Leone",
+      "code": "SLE",
+      "flag": "🇸🇱",
+      "gender": "MEN",
+      "matches": 56,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-09-27"
+    },
+    {
+      "name": "Bermuda",
+      "code": "BER",
+      "flag": "🇧🇲",
+      "gender": "MEN",
+      "matches": 54,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-09-27"
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "SAU",
+      "flag": "🇸🇦",
+      "gender": "MEN",
+      "matches": 54,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Maldives",
+      "code": "MDV",
+      "flag": "🇲🇻",
+      "gender": "MEN",
+      "matches": 52,
+      "totalPlayers": 42,
+      "latestMatchDate": "2026-12-19"
+    },
+    {
+      "name": "France",
+      "code": "FRA",
+      "flag": "🇫🇷",
+      "gender": "MEN",
+      "matches": 51,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-07-30"
+    },
+    {
+      "name": "Denmark",
+      "code": "DNK",
+      "flag": "🇩🇳",
+      "gender": "MEN",
+      "matches": 49,
+      "totalPlayers": 39,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Jersey",
+      "code": "JEY",
+      "flag": "🇯🇪",
+      "gender": "MEN",
+      "matches": 49,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-05-23"
+    },
+    {
+      "name": "Philippines",
+      "code": "PHL",
+      "flag": "🇵🇭",
+      "gender": "MEN",
+      "matches": 49,
+      "totalPlayers": 35,
+      "latestMatchDate": "2026-12-21"
+    },
+    {
+      "name": "Sweden",
+      "code": "SWE",
+      "flag": "🇸🇪",
+      "gender": "MEN",
+      "matches": 49,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-07-02"
+    },
+    {
+      "name": "Hungary",
+      "code": "HUN",
+      "flag": "🇭🇺",
+      "gender": "MEN",
+      "matches": 48,
+      "totalPlayers": 45,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Luxembourg",
+      "code": "LUX",
+      "flag": "🇱🇺",
+      "gender": "MEN",
+      "matches": 48,
+      "totalPlayers": 39,
+      "latestMatchDate": "2026-08-20"
+    },
+    {
+      "name": "Malawi",
+      "code": "MWI",
+      "flag": "🇲🇼",
+      "gender": "MEN",
+      "matches": 47,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-08-16"
+    },
+    {
+      "name": "Spain",
+      "code": "ESP",
+      "flag": "🇪🇸",
+      "gender": "MEN",
+      "matches": 47,
+      "totalPlayers": 39,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Ghana",
+      "code": "GHA",
+      "flag": "🇬🇭",
+      "gender": "MEN",
+      "matches": 46,
+      "totalPlayers": 40,
+      "latestMatchDate": "2026-09-26"
+    },
+    {
+      "name": "Portugal",
+      "code": "POR",
+      "flag": "🇵🇹",
+      "gender": "MEN",
+      "matches": 46,
+      "totalPlayers": 46,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Belgium",
+      "code": "BEL",
+      "flag": "🇧🇪",
+      "gender": "MEN",
+      "matches": 45,
+      "totalPlayers": 42,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Cayman Islands",
+      "code": "CYM",
+      "flag": "🇰🇾",
+      "gender": "MEN",
+      "matches": 45,
+      "totalPlayers": 41,
+      "latestMatchDate": "2026-09-27"
+    },
+    {
+      "name": "Finland",
+      "code": "FIN",
+      "flag": "🇫🇮",
+      "gender": "MEN",
+      "matches": 45,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Guernsey",
+      "code": "GGY",
+      "flag": "🇬🇬",
+      "gender": "MEN",
+      "matches": 44,
+      "totalPlayers": 34,
+      "latestMatchDate": "2026-05-23"
+    },
+    {
+      "name": "Cambodia",
+      "code": "KHM",
+      "flag": "🇰🇭",
+      "gender": "MEN",
+      "matches": 43,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-12-14"
+    },
+    {
+      "name": "Czech Republic",
+      "code": "CZE",
+      "flag": "🇨🇿",
+      "gender": "MEN",
+      "matches": 43,
+      "totalPlayers": 47,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Cyprus",
+      "code": "CYP",
+      "flag": "🇨🇾",
+      "gender": "MEN",
+      "matches": 41,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-05-22"
+    },
+    {
+      "name": "Switzerland",
+      "code": "CHE",
+      "flag": "🇨🇭",
+      "gender": "MEN",
+      "matches": 39,
+      "totalPlayers": 41,
+      "latestMatchDate": "2026-06-21"
+    },
+    {
+      "name": "Italy",
+      "code": "ITA",
+      "flag": "🇮🇹",
+      "gender": "MEN",
+      "matches": 38,
+      "totalPlayers": 47,
+      "latestMatchDate": "2026-02-19"
+    },
+    {
+      "name": "Serbia",
+      "code": "SRB",
+      "flag": "🇷🇸",
+      "gender": "MEN",
+      "matches": 38,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Vanuatu",
+      "code": "VUT",
+      "flag": "🇻🇺",
+      "gender": "MEN",
+      "matches": 37,
+      "totalPlayers": 28,
+      "latestMatchDate": "2026-05-17"
+    },
+    {
+      "name": "Myanmar",
+      "code": "MMR",
+      "flag": "🇲🇲",
+      "gender": "MEN",
+      "matches": 36,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Bahamas",
+      "code": "BAH",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 34,
+      "totalPlayers": 35,
+      "latestMatchDate": "2026-09-26"
+    },
+    {
+      "name": "Estonia",
+      "code": "EST",
+      "flag": "🇪🇪",
+      "gender": "MEN",
+      "matches": 34,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-07-14"
+    },
+    {
+      "name": "Mozambique",
+      "code": "MOZ",
+      "flag": "🇲🇿",
+      "gender": "MEN",
+      "matches": 34,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "Croatia",
+      "code": "HRV",
+      "flag": "🇭🇷",
+      "gender": "MEN",
+      "matches": 33,
+      "totalPlayers": 58,
+      "latestMatchDate": "2026-05-23"
+    },
+    {
+      "name": "Mexico",
+      "code": "MEX",
+      "flag": "🇲🇽",
+      "gender": "MEN",
+      "matches": 32,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-08-08"
+    },
+    {
+      "name": "Argentina",
+      "code": "ARG",
+      "flag": "🇦🇷",
+      "gender": "MEN",
+      "matches": 31,
+      "totalPlayers": 28,
+      "latestMatchDate": "2026-03-15"
+    },
+    {
+      "name": "Panama",
+      "code": "PAN",
+      "flag": "🇵🇦",
+      "gender": "MEN",
+      "matches": 30,
+      "totalPlayers": 53,
+      "latestMatchDate": "2026-08-09"
+    },
+    {
+      "name": "Samoa",
+      "code": "WSM",
+      "flag": "🇼🇸",
+      "gender": "MEN",
+      "matches": 29,
+      "totalPlayers": 28,
+      "latestMatchDate": "2026-05-18"
+    },
+    {
+      "name": "Isle of Man",
+      "code": "IMN",
+      "flag": "🇮🇲",
+      "gender": "MEN",
+      "matches": 27,
+      "totalPlayers": 27,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "Lesotho",
+      "code": "LSO",
+      "flag": "🇱🇸",
+      "gender": "MEN",
+      "matches": 27,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "South Korea",
+      "code": "KOR",
+      "flag": "🇰🇷",
+      "gender": "MEN",
+      "matches": 27,
+      "totalPlayers": 33,
+      "latestMatchDate": "2026-10-05"
+    },
+    {
+      "name": "Brazil",
+      "code": "BRA",
+      "flag": "🇧🇷",
+      "gender": "MEN",
+      "matches": 24,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-08-09"
+    },
+    {
+      "name": "Eswatini",
+      "code": "SWZ",
+      "flag": "🇸🇿",
+      "gender": "MEN",
+      "matches": 24,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-06-07"
+    },
+    {
+      "name": "Turkey",
+      "code": "TUR",
+      "flag": "🇹🇷",
+      "gender": "MEN",
+      "matches": 24,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-07-29"
+    },
+    {
+      "name": "Cook Islands",
+      "code": "COK",
+      "flag": "🇨🇰",
+      "gender": "MEN",
+      "matches": 22,
+      "totalPlayers": 27,
+      "latestMatchDate": "2026-05-18"
+    },
+    {
+      "name": "Cameroon",
+      "code": "CMR",
+      "flag": "🇨🇲",
+      "gender": "MEN",
+      "matches": 21,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-05-29"
+    },
+    {
+      "name": "Mali",
+      "code": "MLI",
+      "flag": "🇲🇱",
+      "gender": "MEN",
+      "matches": 21,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-12-17"
+    },
+    {
+      "name": "Mongolia",
+      "code": "MNG",
+      "flag": "🇲🇳",
+      "gender": "MEN",
+      "matches": 20,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Zambia",
+      "code": "ZAM",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 20,
+      "totalPlayers": 23,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "Gambia",
+      "code": "GMB",
+      "flag": "🇬🇲",
+      "gender": "MEN",
+      "matches": 19,
+      "totalPlayers": 25,
+      "latestMatchDate": "2026-12-17"
+    },
+    {
+      "name": "Seychelles",
+      "code": "SEY",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 19,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-03-28"
+    },
+    {
+      "name": "Slovenia",
+      "code": "SVN",
+      "flag": "🇸🇮",
+      "gender": "MEN",
+      "matches": 19,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-05-22"
+    },
+    {
+      "name": "Costa Rica",
+      "code": "CRI",
+      "flag": "🇨🇷",
+      "gender": "MEN",
+      "matches": 18,
+      "totalPlayers": 31,
+      "latestMatchDate": "2026-11-18"
+    },
+    {
+      "name": "Israel",
+      "code": "ISR",
+      "flag": "🇮🇱",
+      "gender": "MEN",
+      "matches": 17,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-08-21"
+    },
+    {
+      "name": "China",
+      "code": "CHN",
+      "flag": "🇨🇳",
+      "gender": "MEN",
+      "matches": 16,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-10-14"
+    },
+    {
+      "name": "Fiji",
+      "code": "FJI",
+      "flag": "🇫🇯",
+      "gender": "MEN",
+      "matches": 16,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-05-17"
+    },
+    {
+      "name": "Belize",
+      "code": "BLZ",
+      "flag": "🇧🇿",
+      "gender": "MEN",
+      "matches": 15,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-06-27"
+    },
+    {
+      "name": "Greece",
+      "code": "GRC",
+      "flag": "🇬🇷",
+      "gender": "MEN",
+      "matches": 14,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-08-20"
+    },
+    {
+      "name": "Suriname",
+      "code": "SUR",
+      "flag": "🇸🇷",
+      "gender": "MEN",
+      "matches": 14,
+      "totalPlayers": 18,
+      "latestMatchDate": "2026-03-15"
+    },
+    {
+      "name": "St Helena",
+      "code": "SHN",
+      "flag": "🇸🇭",
+      "gender": "MEN",
+      "matches": 13,
+      "totalPlayers": 19,
+      "latestMatchDate": "2026-03-28"
+    },
+    {
+      "name": "Ivory Coast",
+      "code": "CIV",
+      "flag": "🇨🇮",
+      "gender": "MEN",
+      "matches": 11,
+      "totalPlayers": 15,
+      "latestMatchDate": "2026-05-30"
+    },
+    {
+      "name": "Timor-Leste",
+      "code": "TIM",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 8,
+      "totalPlayers": 12,
+      "latestMatchDate": "2025-11-14"
+    },
+    {
+      "name": "Falkland Islands",
+      "code": "FAL",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 6,
+      "totalPlayers": 14,
+      "latestMatchDate": "2026-11-18"
+    },
+    {
+      "name": "Swaziland",
+      "code": "SWA",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 5,
+      "totalPlayers": 14,
+      "latestMatchDate": "2021-10-22"
+    },
+    {
+      "name": "Uzbekistan",
+      "code": "UZB",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 5,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-12-09"
+    },
+    {
+      "name": "ICC World XI",
+      "code": "ICC",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 4,
+      "totalPlayers": 23,
+      "latestMatchDate": "2018-05-31"
+    },
+    {
+      "name": "Turks and Caicos Island",
+      "code": "TUR",
+      "flag": "🌐",
+      "gender": "MEN",
+      "matches": 4,
+      "totalPlayers": 17,
+      "latestMatchDate": "2025-04-20"
+    },
+    {
+      "name": "Chile",
+      "code": "CHL",
+      "flag": "🇨🇱",
+      "gender": "MEN",
+      "matches": 2,
+      "totalPlayers": 13,
+      "latestMatchDate": "2023-10-20"
+    },
+    {
+      "name": "Peru",
+      "code": "PER",
+      "flag": "🇵🇪",
+      "gender": "MEN",
+      "matches": 2,
+      "totalPlayers": 11,
+      "latestMatchDate": "2026-08-08"
+    },
+    {
+      "name": "Iran",
+      "code": "IRN",
+      "flag": "🇮🇷",
+      "gender": "MEN",
+      "matches": 1,
+      "totalPlayers": 11,
+      "latestMatchDate": "2020-02-25"
+    }
+  ],
+  "women": [
+    {
+      "name": "India",
+      "code": "IND",
+      "flag": "🇮🇳",
+      "gender": "WOMEN",
+      "matches": 185,
+      "totalPlayers": 83,
+      "latestMatchDate": "2026-10-20"
+    },
+    {
+      "name": "England",
+      "code": "ENG",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "gender": "WOMEN",
+      "matches": 180,
+      "totalPlayers": 59,
+      "latestMatchDate": "2026-07-05"
+    },
+    {
+      "name": "Pakistan",
+      "code": "PAK",
+      "flag": "🇵🇰",
+      "gender": "WOMEN",
+      "matches": 173,
+      "totalPlayers": 52,
+      "latestMatchDate": "2026-12-12"
+    },
+    {
+      "name": "South Africa",
+      "code": "SA",
+      "flag": "🇿🇦",
+      "gender": "WOMEN",
+      "matches": 164,
+      "totalPlayers": 69,
+      "latestMatchDate": "2026-09-19"
+    },
+    {
+      "name": "Australia",
+      "code": "AUS",
+      "flag": "🇦🇺",
+      "gender": "WOMEN",
+      "matches": 161,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-10-22"
+    },
+    {
+      "name": "Sri Lanka",
+      "code": "SL",
+      "flag": "🇱🇰",
+      "gender": "WOMEN",
+      "matches": 155,
+      "totalPlayers": 53,
+      "latestMatchDate": "2026-11-25"
+    },
+    {
+      "name": "West Indies",
+      "code": "WI",
+      "flag": "🏝️",
+      "gender": "WOMEN",
+      "matches": 148,
+      "totalPlayers": 49,
+      "latestMatchDate": "2026-12-12"
+    },
+    {
+      "name": "New Zealand",
+      "code": "NZ",
+      "flag": "🇳🇿",
+      "gender": "WOMEN",
+      "matches": 142,
+      "totalPlayers": 57,
+      "latestMatchDate": "2026-12-15"
+    },
+    {
+      "name": "Ireland",
+      "code": "IRE",
+      "flag": "🇮🇪",
+      "gender": "WOMEN",
+      "matches": 137,
+      "totalPlayers": 48,
+      "latestMatchDate": "2026-11-25"
+    },
+    {
+      "name": "Bangladesh",
+      "code": "BAN",
+      "flag": "🇧🇩",
+      "gender": "WOMEN",
+      "matches": 136,
+      "totalPlayers": 47,
+      "latestMatchDate": "2026-12-15"
+    },
+    {
+      "name": "Thailand",
+      "code": "THA",
+      "flag": "🇹🇭",
+      "gender": "WOMEN",
+      "matches": 131,
+      "totalPlayers": 28,
+      "latestMatchDate": "2026-11-18"
+    },
+    {
+      "name": "United Arab Emirates",
+      "code": "UAE",
+      "flag": "🇦🇪",
+      "gender": "WOMEN",
+      "matches": 117,
+      "totalPlayers": 41,
+      "latestMatchDate": "2026-11-18"
+    },
+    {
+      "name": "Namibia",
+      "code": "NAM",
+      "flag": "🇳🇦",
+      "gender": "WOMEN",
+      "matches": 113,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-11-14"
+    },
+    {
+      "name": "Uganda",
+      "code": "UGA",
+      "flag": "🇺🇬",
+      "gender": "WOMEN",
+      "matches": 106,
+      "totalPlayers": 43,
+      "latestMatchDate": "2026-11-14"
+    },
+    {
+      "name": "Netherlands",
+      "code": "NED",
+      "flag": "🇳🇱",
+      "gender": "WOMEN",
+      "matches": 105,
+      "totalPlayers": 37,
+      "latestMatchDate": "2026-11-23"
+    },
+    {
+      "name": "Hong Kong",
+      "code": "HKG",
+      "flag": "🇭🇰",
+      "gender": "WOMEN",
+      "matches": 103,
+      "totalPlayers": 39,
+      "latestMatchDate": "2026-09-07"
+    },
+    {
+      "name": "Malaysia",
+      "code": "MYS",
+      "flag": "🇲🇾",
+      "gender": "WOMEN",
+      "matches": 103,
+      "totalPlayers": 37,
+      "latestMatchDate": "2026-11-27"
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "ZIM",
+      "flag": "🇿🇼",
+      "gender": "WOMEN",
+      "matches": 96,
+      "totalPlayers": 37,
+      "latestMatchDate": "2026-11-23"
+    },
+    {
+      "name": "Nepal",
+      "code": "NEP",
+      "flag": "🇳🇵",
+      "gender": "WOMEN",
+      "matches": 95,
+      "totalPlayers": 44,
+      "latestMatchDate": "2026-06-10"
+    },
+    {
+      "name": "Scotland",
+      "code": "SCO",
+      "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "gender": "WOMEN",
+      "matches": 93,
+      "totalPlayers": 33,
+      "latestMatchDate": "2026-11-23"
+    },
+    {
+      "name": "Rwanda",
+      "code": "RWA",
+      "flag": "🇷🇼",
+      "gender": "WOMEN",
+      "matches": 90,
+      "totalPlayers": 35,
+      "latestMatchDate": "2026-11-14"
+    },
+    {
+      "name": "Botswana",
+      "code": "BWA",
+      "flag": "🇧🇼",
+      "gender": "WOMEN",
+      "matches": 60,
+      "totalPlayers": 39,
+      "latestMatchDate": "2026-04-11"
+    },
+    {
+      "name": "Germany",
+      "code": "GER",
+      "flag": "🇩🇪",
+      "gender": "WOMEN",
+      "matches": 59,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-08-30"
+    },
+    {
+      "name": "United States of America",
+      "code": "USA",
+      "flag": "🇺🇸",
+      "gender": "WOMEN",
+      "matches": 59,
+      "totalPlayers": 45,
+      "latestMatchDate": "2026-11-14"
+    },
+    {
+      "name": "Papua New Guinea",
+      "code": "PNG",
+      "flag": "🇵🇬",
+      "gender": "WOMEN",
+      "matches": 58,
+      "totalPlayers": 31,
+      "latestMatchDate": "2026-11-18"
+    },
+    {
+      "name": "Tanzania",
+      "code": "TZA",
+      "flag": "🇹🇿",
+      "gender": "WOMEN",
+      "matches": 57,
+      "totalPlayers": 31,
+      "latestMatchDate": "2026-07-30"
+    },
+    {
+      "name": "Kuwait",
+      "code": "KWT",
+      "flag": "🇰🇼",
+      "gender": "WOMEN",
+      "matches": 56,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-06-06"
+    },
+    {
+      "name": "Indonesia",
+      "code": "IDN",
+      "flag": "🇮🇩",
+      "gender": "WOMEN",
+      "matches": 55,
+      "totalPlayers": 42,
+      "latestMatchDate": "2026-11-27"
+    },
+    {
+      "name": "Singapore",
+      "code": "SGP",
+      "flag": "🇸🇬",
+      "gender": "WOMEN",
+      "matches": 53,
+      "totalPlayers": 42,
+      "latestMatchDate": "2026-06-06"
+    },
+    {
+      "name": "Nigeria",
+      "code": "NGA",
+      "flag": "🇳🇬",
+      "gender": "WOMEN",
+      "matches": 50,
+      "totalPlayers": 38,
+      "latestMatchDate": "2026-06-20"
+    },
+    {
+      "name": "Japan",
+      "code": "JPN",
+      "flag": "🇯🇵",
+      "gender": "WOMEN",
+      "matches": 48,
+      "totalPlayers": 34,
+      "latestMatchDate": "2026-09-18"
+    },
+    {
+      "name": "Kenya",
+      "code": "KEN",
+      "flag": "🇰🇪",
+      "gender": "WOMEN",
+      "matches": 47,
+      "totalPlayers": 32,
+      "latestMatchDate": "2025-09-06"
+    },
+    {
+      "name": "China",
+      "code": "CHN",
+      "flag": "🇨🇳",
+      "gender": "WOMEN",
+      "matches": 46,
+      "totalPlayers": 46,
+      "latestMatchDate": "2026-11-25"
+    },
+    {
+      "name": "Oman",
+      "code": "OMA",
+      "flag": "🇴🇲",
+      "gender": "WOMEN",
+      "matches": 43,
+      "totalPlayers": 33,
+      "latestMatchDate": "2026-06-10"
+    },
+    {
+      "name": "Qatar",
+      "code": "QAT",
+      "flag": "🇶🇦",
+      "gender": "WOMEN",
+      "matches": 43,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-06-06"
+    },
+    {
+      "name": "Brazil",
+      "code": "BRA",
+      "flag": "🇧🇷",
+      "gender": "WOMEN",
+      "matches": 40,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-06-20"
+    },
+    {
+      "name": "Mozambique",
+      "code": "MOZ",
+      "flag": "🇲🇿",
+      "gender": "WOMEN",
+      "matches": 39,
+      "totalPlayers": 32,
+      "latestMatchDate": "2026-04-11"
+    },
+    {
+      "name": "Sierra Leone",
+      "code": "SLE",
+      "flag": "🇸🇱",
+      "gender": "WOMEN",
+      "matches": 39,
+      "totalPlayers": 27,
+      "latestMatchDate": "2025-09-06"
+    },
+    {
+      "name": "Malawi",
+      "code": "MWI",
+      "flag": "🇲🇼",
+      "gender": "WOMEN",
+      "matches": 38,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-06-17"
+    },
+    {
+      "name": "Bahrain",
+      "code": "BHR",
+      "flag": "🇧🇭",
+      "gender": "WOMEN",
+      "matches": 37,
+      "totalPlayers": 37,
+      "latestMatchDate": "2026-06-07"
+    },
+    {
+      "name": "Bhutan",
+      "code": "BTN",
+      "flag": "🇧🇹",
+      "gender": "WOMEN",
+      "matches": 37,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-06-06"
+    },
+    {
+      "name": "Myanmar",
+      "code": "MMR",
+      "flag": "🇲🇲",
+      "gender": "WOMEN",
+      "matches": 37,
+      "totalPlayers": 18,
+      "latestMatchDate": "2026-06-09"
+    },
+    {
+      "name": "Italy",
+      "code": "ITA",
+      "flag": "🇮🇹",
+      "gender": "WOMEN",
+      "matches": 34,
+      "totalPlayers": 25,
+      "latestMatchDate": "2026-05-01"
+    },
+    {
+      "name": "Vanuatu",
+      "code": "VUT",
+      "flag": "🇻🇺",
+      "gender": "WOMEN",
+      "matches": 34,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-04-30"
+    },
+    {
+      "name": "Greece",
+      "code": "GRC",
+      "flag": "🇬🇷",
+      "gender": "WOMEN",
+      "matches": 33,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-08-29"
+    },
+    {
+      "name": "Canada",
+      "code": "CAN",
+      "flag": "🇨🇦",
+      "gender": "WOMEN",
+      "matches": 30,
+      "totalPlayers": 44,
+      "latestMatchDate": "2026-08-02"
+    },
+    {
+      "name": "Czech Republic",
+      "code": "CZE",
+      "flag": "🇨🇿",
+      "gender": "WOMEN",
+      "matches": 26,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Argentina",
+      "code": "ARG",
+      "flag": "🇦🇷",
+      "gender": "WOMEN",
+      "matches": 25,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "Bulgaria",
+      "code": "BGR",
+      "flag": "🇧🇬",
+      "gender": "WOMEN",
+      "matches": 25,
+      "totalPlayers": 27,
+      "latestMatchDate": "2026-10-18"
+    },
+    {
+      "name": "Cameroon",
+      "code": "CMR",
+      "flag": "🇨🇲",
+      "gender": "WOMEN",
+      "matches": 25,
+      "totalPlayers": 21,
+      "latestMatchDate": "2025-07-26"
+    },
+    {
+      "name": "Lesotho",
+      "code": "LSO",
+      "flag": "🇱🇸",
+      "gender": "WOMEN",
+      "matches": 25,
+      "totalPlayers": 34,
+      "latestMatchDate": "2026-04-11"
+    },
+    {
+      "name": "Norway",
+      "code": "NOR",
+      "flag": "🇳🇴",
+      "gender": "WOMEN",
+      "matches": 25,
+      "totalPlayers": 29,
+      "latestMatchDate": "2026-08-30"
+    },
+    {
+      "name": "Sweden",
+      "code": "SWE",
+      "flag": "🇸🇪",
+      "gender": "WOMEN",
+      "matches": 24,
+      "totalPlayers": 36,
+      "latestMatchDate": "2026-10-18"
+    },
+    {
+      "name": "Austria",
+      "code": "AUT",
+      "flag": "🇦🇹",
+      "gender": "WOMEN",
+      "matches": 23,
+      "totalPlayers": 30,
+      "latestMatchDate": "2026-10-18"
+    },
+    {
+      "name": "Denmark",
+      "code": "DNK",
+      "flag": "🇩🇳",
+      "gender": "WOMEN",
+      "matches": 23,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-08-30"
+    },
+    {
+      "name": "Jersey",
+      "code": "JEY",
+      "flag": "🇯🇪",
+      "gender": "WOMEN",
+      "matches": 23,
+      "totalPlayers": 25,
+      "latestMatchDate": "2026-06-14"
+    },
+    {
+      "name": "Cyprus",
+      "code": "CYP",
+      "flag": "🇨🇾",
+      "gender": "WOMEN",
+      "matches": 20,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-06-20"
+    },
+    {
+      "name": "Eswatini",
+      "code": "SWZ",
+      "flag": "🇸🇿",
+      "gender": "WOMEN",
+      "matches": 20,
+      "totalPlayers": 27,
+      "latestMatchDate": "2025-07-26"
+    },
+    {
+      "name": "France",
+      "code": "FRA",
+      "flag": "🇫🇷",
+      "gender": "WOMEN",
+      "matches": 20,
+      "totalPlayers": 37,
+      "latestMatchDate": "2025-03-13"
+    },
+    {
+      "name": "Philippines",
+      "code": "PHL",
+      "flag": "🇵🇭",
+      "gender": "WOMEN",
+      "matches": 20,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-06-09"
+    },
+    {
+      "name": "Isle of Man",
+      "code": "IMN",
+      "flag": "🇮🇲",
+      "gender": "WOMEN",
+      "matches": 19,
+      "totalPlayers": 27,
+      "latestMatchDate": "2026-08-30"
+    },
+    {
+      "name": "Samoa",
+      "code": "WSM",
+      "flag": "🇼🇸",
+      "gender": "WOMEN",
+      "matches": 19,
+      "totalPlayers": 32,
+      "latestMatchDate": "2025-09-15"
+    },
+    {
+      "name": "Estonia",
+      "code": "EST",
+      "flag": "🇪🇪",
+      "gender": "WOMEN",
+      "matches": 18,
+      "totalPlayers": 22,
+      "latestMatchDate": "2026-07-25"
+    },
+    {
+      "name": "Mongolia",
+      "code": "MNG",
+      "flag": "🇲🇳",
+      "gender": "WOMEN",
+      "matches": 18,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-06-09"
+    },
+    {
+      "name": "Serbia",
+      "code": "SRB",
+      "flag": "🇷🇸",
+      "gender": "WOMEN",
+      "matches": 18,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Fiji",
+      "code": "FJI",
+      "flag": "🇫🇯",
+      "gender": "WOMEN",
+      "matches": 16,
+      "totalPlayers": 32,
+      "latestMatchDate": "2025-09-15"
+    },
+    {
+      "name": "Switzerland",
+      "code": "CHE",
+      "flag": "🇨🇭",
+      "gender": "WOMEN",
+      "matches": 16,
+      "totalPlayers": 21,
+      "latestMatchDate": "2026-07-12"
+    },
+    {
+      "name": "Turkey",
+      "code": "TUR",
+      "flag": "🇹🇷",
+      "gender": "WOMEN",
+      "matches": 16,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-08-30"
+    },
+    {
+      "name": "Luxembourg",
+      "code": "LUX",
+      "flag": "🇱🇺",
+      "gender": "WOMEN",
+      "matches": 14,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-08-23"
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "SAU",
+      "flag": "🇸🇦",
+      "gender": "WOMEN",
+      "matches": 14,
+      "totalPlayers": 27,
+      "latestMatchDate": "2026-06-09"
+    },
+    {
+      "name": "Belgium",
+      "code": "BEL",
+      "flag": "🇧🇪",
+      "gender": "WOMEN",
+      "matches": 13,
+      "totalPlayers": 24,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Cook Islands",
+      "code": "COK",
+      "flag": "🇨🇰",
+      "gender": "WOMEN",
+      "matches": 13,
+      "totalPlayers": 24,
+      "latestMatchDate": "2025-09-15"
+    },
+    {
+      "name": "Romania",
+      "code": "ROU",
+      "flag": "🇷🇴",
+      "gender": "WOMEN",
+      "matches": 13,
+      "totalPlayers": 26,
+      "latestMatchDate": "2026-10-18"
+    },
+    {
+      "name": "Gibraltar",
+      "code": "GIB",
+      "flag": "🇬🇮",
+      "gender": "WOMEN",
+      "matches": 11,
+      "totalPlayers": 20,
+      "latestMatchDate": "2025-06-13"
+    },
+    {
+      "name": "Spain",
+      "code": "ESP",
+      "flag": "🇪🇸",
+      "gender": "WOMEN",
+      "matches": 11,
+      "totalPlayers": 21,
+      "latestMatchDate": "2025-05-29"
+    },
+    {
+      "name": "Finland",
+      "code": "FIN",
+      "flag": "🇫🇮",
+      "gender": "WOMEN",
+      "matches": 10,
+      "totalPlayers": 18,
+      "latestMatchDate": "2026-07-25"
+    },
+    {
+      "name": "Malta",
+      "code": "MLT",
+      "flag": "🇲🇹",
+      "gender": "WOMEN",
+      "matches": 10,
+      "totalPlayers": 28,
+      "latestMatchDate": "2026-06-20"
+    },
+    {
+      "name": "Croatia",
+      "code": "HRV",
+      "flag": "🇭🇷",
+      "gender": "WOMEN",
+      "matches": 9,
+      "totalPlayers": 21,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Portugal",
+      "code": "POR",
+      "flag": "🇵🇹",
+      "gender": "WOMEN",
+      "matches": 9,
+      "totalPlayers": 17,
+      "latestMatchDate": "2026-09-06"
+    },
+    {
+      "name": "Guernsey",
+      "code": "GGY",
+      "flag": "🇬🇬",
+      "gender": "WOMEN",
+      "matches": 8,
+      "totalPlayers": 23,
+      "latestMatchDate": "2026-08-29"
+    },
+    {
+      "name": "Cambodia",
+      "code": "KHM",
+      "flag": "🇰🇭",
+      "gender": "WOMEN",
+      "matches": 7,
+      "totalPlayers": 15,
+      "latestMatchDate": "2025-08-16"
+    },
+    {
+      "name": "Costa Rica",
+      "code": "CRI",
+      "flag": "🇨🇷",
+      "gender": "WOMEN",
+      "matches": 7,
+      "totalPlayers": 21,
+      "latestMatchDate": "2026-09-25"
+    },
+    {
+      "name": "Zambia",
+      "code": "ZAM",
+      "flag": "🌐",
+      "gender": "WOMEN",
+      "matches": 7,
+      "totalPlayers": 14,
+      "latestMatchDate": "2026-04-11"
+    },
+    {
+      "name": "Chile",
+      "code": "CHL",
+      "flag": "🇨🇱",
+      "gender": "WOMEN",
+      "matches": 6,
+      "totalPlayers": 20,
+      "latestMatchDate": "2026-09-25"
+    },
+    {
+      "name": "Maldives",
+      "code": "MDV",
+      "flag": "🇲🇻",
+      "gender": "WOMEN",
+      "matches": 6,
+      "totalPlayers": 19,
+      "latestMatchDate": "2024-02-13"
+    },
+    {
+      "name": "Mexico",
+      "code": "MEX",
+      "flag": "🇲🇽",
+      "gender": "WOMEN",
+      "matches": 6,
+      "totalPlayers": 23,
+      "latestMatchDate": "2026-10-25"
+    },
+    {
+      "name": "South Korea",
+      "code": "KOR",
+      "flag": "🇰🇷",
+      "gender": "WOMEN",
+      "matches": 4,
+      "totalPlayers": 16,
+      "latestMatchDate": "2024-10-13"
+    },
+    {
+      "name": "Barbados",
+      "code": "BRB",
+      "flag": "🇧🇧",
+      "gender": "WOMEN",
+      "matches": 3,
+      "totalPlayers": 13,
+      "latestMatchDate": "2022-08-03"
+    },
+    {
+      "name": "Ghana",
+      "code": "GHA",
+      "flag": "🇬🇭",
+      "gender": "WOMEN",
+      "matches": 3,
+      "totalPlayers": 18,
+      "latestMatchDate": "2026-03-22"
+    },
+    {
+      "name": "Mali",
+      "code": "MLI",
+      "flag": "🇲🇱",
+      "gender": "WOMEN",
+      "matches": 1,
+      "totalPlayers": 11,
+      "latestMatchDate": "2019-06-18"
+    }
+  ]
+}

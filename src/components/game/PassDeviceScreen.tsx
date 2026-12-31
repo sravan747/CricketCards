@@ -24,17 +24,25 @@ export function PassDeviceScreen({
   return (
     <section
       aria-label="Pass the device"
-      className="animate-rise-in mx-auto flex max-w-md flex-col items-center py-6 text-center"
+      className="mx-auto flex max-w-sm flex-col items-center py-1 text-center"
     >
-      <p className={`text-xs font-semibold ${isSuddenDeath ? 'text-[#FCD34D]' : 'text-[#38BDF8]'}`}>
+      <p
+        className={`font-mono-stat text-[11px] font-semibold uppercase tracking-[0.12em] ${
+          isSuddenDeath ? 'text-[#d4a84f]' : 'text-[#8b929e]'
+        }`}
+      >
         {roundLabel}
       </p>
 
-      <h2 className="font-display mt-2 text-5xl uppercase leading-none text-[#F8FAFC] sm:text-6xl">
-        Pass to <span className="text-[#F59E0B]">{playerName}</span>
+      <h2 className="font-display mt-1 text-3xl uppercase leading-none text-[#f5f5f7] sm:text-4xl">
+        Pass to <span className="text-[#d4a84f]">{playerName}</span>
       </h2>
 
-      <div className="my-8 animate-float-main">
+      <p className="mt-1.5 text-xs text-[#8b929e]">
+        {remainingCards} cards in hand · tap to peek &amp; call a stat
+      </p>
+
+      <div className="my-4">
         <PlayerCardBack
           ownerName={playerName}
           remainingCards={remainingCards}
@@ -45,7 +53,7 @@ export function PassDeviceScreen({
 
       <Button size="lg" onClick={onConfirmReady} disabled={isLoading}>
         <Eye className="h-4 w-4" aria-hidden="true" />
-        {isLoading ? 'Drawing top card...' : 'Show my top card'}
+        {isLoading ? 'Drawing...' : 'Show my top card'}
       </Button>
     </section>
   );

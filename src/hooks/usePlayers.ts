@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type {
+  CricketGender,
   DatasetInfoDto,
   PlayerDto,
   PlayerPoolId,
@@ -8,7 +9,12 @@ import type {
 } from '../types/api.ts';
 import { ApiClientError, apiClient } from '../services/apiClient.ts';
 
-export function usePlayers(search: string, country: string, pool: PlayerPoolId = 'ALL') {
+export function usePlayers(
+  search: string,
+  country: string,
+  pool: PlayerPoolId = 'ALL',
+  gender: CricketGender = 'MEN',
+) {
   const [players, setPlayers] = useState<PlayerSummaryDto[]>([]);
   const [countries, setCountries] = useState<string[]>([]);
   const [pools, setPools] = useState<PlayerPoolInfoDto[]>([]);
@@ -23,7 +29,7 @@ export function usePlayers(search: string, country: string, pool: PlayerPoolId =
     setIsLoading(true);
     setError(null);
     try {
-      const response = await apiClient.getPlayers({ search, country, pool });
+      const response = await apiClient.getPlayers({ search, country, pool, gender });
       setPlayers(response.players);
       setCountries(response.countries);
       if (response.pools) {
@@ -42,7 +48,7 @@ export function usePlayers(search: string, country: string, pool: PlayerPoolId =
     } finally {
       setIsLoading(false);
     }
-  }, [search, country, pool]);
+  }, [search, country, pool, gender]);
 
   useEffect(() => {
     void loadPlayers();

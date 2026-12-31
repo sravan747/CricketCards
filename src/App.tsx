@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type {
+  CelebrationPayloadDto,
   MatchSnapshotDto,
   PlayerPoolId,
   RoomChatMessageDto,
@@ -7,7 +8,9 @@ import type {
   RoomSnapshotDto,
 } from './types/api.ts';
 import type { AppPage } from './types/game.ts';
+import { CelebrationBanner } from './components/celebration/CelebrationBanner.tsx';
 import { AppShell } from './components/layout/AppShell.tsx';
+import { useCelebration } from './hooks/useCelebration.ts';
 import { useMatchController } from './hooks/useMatchController.ts';
 import { CreateRoomPage } from './pages/CreateRoomPage.tsx';
 import { FinalResultPage } from './pages/FinalResultPage.tsx';
@@ -26,8 +29,10 @@ export default function App() {
   const [roomSession, setRoomSession] = useState<RoomSessionDto | null>(null);
   const [roomSessions, setRoomSessions] = useState<RoomSessionDto[]>([]);
   const [chatMessages, setChatMessages] = useState<RoomChatMessageDto[]>([]);
+  const [roomNotice, setRoomNotice] = useState<string | null>(null);
 
   const controller = useMatchController();
+  const celebration = useCelebration();
   const hasActiveMatch = Boolean(controller.match && controller.match.status !== 'COMPLETED');
 
   // Support direct shareable invite links like ?room=K7P4M2
@@ -82,6 +87,26 @@ export default function App() {
     [controller],
   );
 
+  const handleMemberKicked = useCallback(
+    (kickedParticipantId: string, roomCode: string) => {
+      setRoomSessions((prev) =>
+        prev.filter(
+          (s) => !(s.room.code === roomCode && s.participantId === kickedParticipantId),
+        ),
+      );
+      setRoomSession((prev) => {
+        if (prev && prev.room.code === roomCode && prev.participantId === kickedParticipantId) {
+          setRoomNotice('You were removed from the room by the host.');
+          setChatMessages([]);
+          setCurrentPage('home');
+          return null;
+        }
+        return prev;
+      });
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!activeRoomCode) return;
     const source = new EventSource(`/api/rooms/${encodeURIComponent(activeRoomCode)}/events`);
@@ -92,6 +117,8 @@ export default function App() {
           room?: RoomSnapshotDto;
           message?: RoomChatMessageDto;
           messages?: RoomChatMessageDto[];
+          participantId?: string;
+          celebration?: CelebrationPayloadDto;
         };
         if (parsed.type === 'room:updated' && parsed.room) {
           handleRoomUpdated(parsed.room);
@@ -99,6 +126,12 @@ export default function App() {
           replaceChatMessages(parsed.messages);
         } else if (parsed.type === 'room:chat' && parsed.message) {
           appendChatMessage(parsed.message);
+        } else if (parsed.type === 'room:kicked' && parsed.participantId) {
+          handleMemberKicked(parsed.participantId, activeRoomCode);
+        } else if (parsed.type === 'room:celebration' && parsed.celebration) {
+          celebration.handleServerEvent(parsed.celebration, {
+            isTableWideEvent: true,
+          });
         }
       } catch {
         // Ignore malformed SSE event
@@ -107,7 +140,14 @@ export default function App() {
     return () => {
       source.close();
     };
-  }, [activeRoomCode, handleRoomUpdated, appendChatMessage, replaceChatMessages]);
+  }, [
+    activeRoomCode,
+    handleRoomUpdated,
+    appendChatMessage,
+    replaceChatMessages,
+    handleMemberKicked,
+    celebration.handleServerEvent,
+  ]);
 
   const handleStartMatch = async (names: string[], poolId: PlayerPoolId) => {
     const started = await controller.startMatch(names, poolId);
@@ -214,6 +254,27 @@ export default function App() {
       onNavigate={setCurrentPage}
       hasActiveMatch={hasActiveMatch}
     >
+      <CelebrationBanner
+        celebration={celebration.activeCelebration}
+        onDismiss={celebration.dismiss}
+      />
+
+      {roomNotice && (
+        <div
+          role="alert"
+          className="mx-auto mb-5 flex max-w-xl items-center justify-between gap-3 rounded-xl border border-white/14 bg-[#0C0D10] px-4 py-3 text-sm text-[#E2E8F0]"
+        >
+          <span>{roomNotice}</span>
+          <button
+            type="button"
+            onClick={() => setRoomNotice(null)}
+            className="text-xs font-semibold text-[#38BDF8] hover:text-white cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {currentPage === 'home' && (
         <HomePage
           onNavigate={setCurrentPage}
@@ -282,6 +343,7 @@ export default function App() {
           onBeginRoundOne={controller.beginRoundOne}
           onCallCategory={controller.submitCategory}
           onConfirmPassDevice={controller.revealChooserTurn}
+          onHideTurn={controller.hideChooserTurn}
           onContinueAfterReveal={handleContinue}
           onGoToSetup={() => setCurrentPage('create-room')}
           onAbandonMatch={handleAbandonMatch}
@@ -291,6 +353,7 @@ export default function App() {
       {currentPage === 'result' && (
         <FinalResultPage
           result={controller.finalResult}
+          reduceMotion={celebration.preferences.reduceMotion}
           onPlayAgain={handlePlayAgain}
           onNavigate={setCurrentPage}
         />

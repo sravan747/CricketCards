@@ -122,6 +122,7 @@ const POOL_BADGE_STYLES: Record<PlayerPoolId, { accent: string; code: string; ri
   IPL: { accent: 'text-[#818CF8]', code: 'IPL', ring: 'border-white/10 hover:border-[#818CF8]/55' },
   WORLD_CUP: { accent: 'text-[#FCD34D]', code: 'WC', ring: 'border-white/10 hover:border-[#FCD34D]/55' },
   INDIA: { accent: 'text-[#FB7185]', code: 'IND', ring: 'border-white/10 hover:border-[#FB7185]/55' },
+  WOMEN_T20I: { accent: 'text-[#38BDF8]', code: 'WT20', ring: 'border-white/10 hover:border-[#38BDF8]/55' },
 };
 
 export function HomePage({ onNavigate, onCreateRoomWithPool, hasActiveMatch }: HomePageProps) {

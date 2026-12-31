@@ -361,7 +361,7 @@ export function HandPreviewView({
         <h1 className="font-display text-4xl uppercase leading-none text-white sm:text-5xl">
           {isDealing ? (
             <>
-              Random <span className="text-[#38BDF8]">Live Deal</span>
+              Balanced <span className="text-[#38BDF8]">Live Deal</span>
             </>
           ) : (
             <>
@@ -371,13 +371,16 @@ export function HandPreviewView({
         </h1>
         <p className="mx-auto max-w-lg text-xs text-[#94A3B8] sm:text-sm">
           {isDealing
-            ? 'Cards are being shuffled and distributed randomly face-down to every seat.'
+            ? 'Cards are shuffled and distributed face-down across the table.'
             : 'Each player can look through their stack once before Round 1. Matches are played from your top card down.'}
         </p>
       </div>
 
-      {/* Obsidian Dealing Arena Stage */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0C0D10] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.65)] sm:p-8">
+      {/* Physical Card Table Dealing Arena */}
+      <div className="ccb-table-rail">
+        <div className="ccb-table-mat p-6 sm:p-8">
+          <div aria-hidden="true" className="ccb-table-ring" />
+          <div className="relative z-10">
         {/* Progress Rail */}
         <div className="mb-6 space-y-2">
           <div className="flex items-center justify-between text-[11px] font-medium text-[#94A3B8]">
@@ -452,8 +455,8 @@ export function HandPreviewView({
                     isHit
                       ? 'animate-seat-hit border-[#38BDF8] bg-[#111827] shadow-[0_0_24px_rgba(56,189,248,0.22)]'
                       : seen
-                        ? 'border-[#38BDF8]/40 bg-[#0D131D]'
-                        : 'border-white/10 bg-[#08090C] hover:border-white/25'
+                        ? 'border-[#38BDF8]/40 bg-[#0D131D]/90'
+                        : 'border-white/10 bg-[#07090F]/80 hover:border-white/25'
                   } ${isDealing ? 'cursor-default' : 'cursor-pointer'}`}
                 >
                   <div className={isDealing ? '' : 'transition-transform duration-200 group-hover:-translate-y-1.5'}>
@@ -490,7 +493,7 @@ export function HandPreviewView({
 
           {/* Live Deal Feed Log */}
           {dealLog.length > 0 && (
-            <div className="mt-6 w-full max-w-md rounded-xl border border-white/10 bg-[#07080B] px-4 py-2.5 text-left">
+            <div className="mt-6 w-full max-w-md rounded-xl border border-white/10 bg-[#05060A]/90 px-4 py-2.5 text-left">
               <p className="truncate font-mono-stat text-[11px] text-[#38BDF8]">
                 {dealLog[0]}
               </p>
@@ -513,6 +516,8 @@ export function HandPreviewView({
               </Button>
             )
           )}
+        </div>
+        </div>
         </div>
       </div>
 

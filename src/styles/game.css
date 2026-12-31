@@ -15,40 +15,43 @@
   --ccb-ink-muted: #94a3b8;
   --ccb-ink-subtle: #64748b;
 
-  /* High-Contrast Broadcast Accents (Sky Cobalt + Amber Gold + Crimson) */
-  --ccb-sky: #38bdf8;
-  --ccb-sky-soft: #7dd3fc;
-  --ccb-amber: #f59e0b;
-  --ccb-amber-hover: #fbbf24;
-  --ccb-amber-text: #fcd34d;
-  --ccb-crimson: #f43f5e;
-  --ccb-crimson-text: #fda4af;
+  /* Tactile Warm Brass & Cricket Crimson Accents (Zero neon AI glow) */
+  --ccb-brass: #d4a853;
+  --ccb-brass-soft: #e5c178;
+  --ccb-crimson: #c83e4d;
+  --ccb-crimson-soft: #e67c87;
+  --ccb-ivory: #f5f3ee;
+  --ccb-slate: #1b2129;
+  --ccb-walnut: #2b231d;
+  --ccb-green: #22c55e;
+  --ccb-green-soft: #4ade80;
+  --ccb-green-deep: #0f3d24;
+  --ccb-sky: #d4a853;
+  --ccb-sky-soft: #e5c178;
+  --ccb-amber: #d4a853;
+  --ccb-amber-hover: #e5c178;
+  --ccb-amber-text: #e5c178;
+  --ccb-crimson-text: #e67c87;
 }
 
 @layer base {
   html {
-    background-color: var(--ccb-canvas);
-    color: var(--ccb-ink);
+    background-color: #0e0e10;
+    color: var(--ccb-ivory);
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--ccb-canvas);
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
-      radial-gradient(ellipse 55% 40% at 88% 15%, rgba(245, 158, 11, 0.07), transparent 60%);
-    background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
-    color: var(--ccb-ink);
+    background-color: #0e0e10;
+    background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 168, 83, 0.05), transparent 60%);
+    color: var(--ccb-ivory);
     overflow-x: hidden;
   }
 
   :focus-visible {
-    outline: 2px solid var(--ccb-sky);
+    outline: 2px solid var(--ccb-brass);
     outline-offset: 2px;
   }
 }
@@ -70,8 +73,262 @@
   font-variant-numeric: tabular-nums;
 }
 
+.font-ui {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-card-display {
+  font-family: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  font-weight: 700;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Minimal Monochrome Graphite Card Table (Zero-Lag) ---------- */
+
+.ccb-table-rail {
+  border-radius: 1.5rem;
+  padding: 5px;
+  background: linear-gradient(180deg, #202329 0%, #121418 60%, #0b0c0f 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+.ccb-table-mat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0d0f12;
+  background-image: radial-gradient(ellipse 75% 70% at 50% 46%, #181b21 0%, #0e1014 70%, #0a0b0e 100%);
+}
+
+.ccb-table-mat-win {
+  border-color: rgba(212, 168, 79, 0.3);
+  background-image: radial-gradient(ellipse 74% 66% at 50% 42%, #1d1b14 0%, #101216 64%, #0a0b0e 100%);
+}
+
+.ccb-semicircle-arc {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88%, 680px);
+  height: 80%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px dashed rgba(255, 255, 255, 0.11);
+}
+
+.ccb-table-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 14px;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ccb-table-pitch {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 86px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.ccb-slap-slot {
+  border-radius: 0.85rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  background-color: rgba(7, 8, 10, 0.55);
+}
+
+/* ---------- Minimal Collector Card Back Pattern (SRAVAN) ---------- */
+
+.ccb-sravan-back {
+  background-color: #0e1014;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.032) 0px,
+      rgba(255, 255, 255, 0.032) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    radial-gradient(circle at 50% 42%, #1a1d23 0%, #0d0f13 76%);
+}
+
+/* ---------- Crisp GPU-Only Card Slap, Flip, Next-Card & Count-Bump Animations ---------- */
+
+@keyframes ccbSlapFromTop {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, -68px, 40px) scale(1.18) rotateX(18deg) rotateZ(-9deg);
+  }
+  62% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 5px, 0) scale(0.96) rotateX(-3deg) rotateZ(2deg);
+  }
+  84% {
+    transform: perspective(900px) translate3d(0, -2px, 0) scale(1.015) rotateX(0deg) rotateZ(var(--slap-rot, -2deg));
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateZ(var(--slap-rot, -2deg));
+  }
+}
+
+@keyframes ccbSlapFromBottom {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 74px, 40px) scale(1.2) rotateX(-18deg) rotateZ(8deg);
+  }
+  62% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, -4px, 0) scale(0.96) rotateX(3deg) rotateZ(-1.5deg);
+  }
+  84% {
+    transform: perspective(900px) translate3d(0, 1px, 0) scale(1.015) rotateX(0deg) rotateZ(var(--slap-rot, 1.5deg));
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateZ(var(--slap-rot, 1.5deg));
+  }
+}
+
+@keyframes ccbQuickFlip {
+  0% {
+    opacity: 0.25;
+    transform: perspective(800px) rotateY(-92deg) scale(0.92);
+  }
+  66% {
+    opacity: 1;
+    transform: perspective(800px) rotateY(7deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes ccbWinCardLift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  42% {
+    transform: translate3d(0, -11px, 0) scale(1.055);
+  }
+  72% {
+    transform: translate3d(0, -4px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+}
+
+@keyframes ccbNextCardIn {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) translate3d(20px, 6px, 0) rotateY(-8deg) scale(0.97);
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(800px) translate3d(-2px, 0, 0) rotateY(1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes ccbCountBump {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.32) translateY(-2px);
+  }
+  68% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ccbSlowHide {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.92);
+  }
+}
+
+@keyframes ccbWinnerRingPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.055);
+    opacity: 0.85;
+  }
+}
+
+.animate-slap-opp {
+  animation: ccbSlapFromTop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-slap-self {
+  animation: ccbSlapFromBottom 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-reveal-flip {
+  animation: ccbQuickFlip 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-win-card-lift {
+  animation: ccbWinCardLift 480ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+  will-change: transform;
+}
+
+.animate-next-card-in {
+  animation: ccbNextCardIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-count-bump {
+  display: inline-block;
+  animation: ccbCountBump 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+.animate-slow-hide {
+  animation: ccbSlowHide 460ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-win-ring {
+  animation: ccbWinnerRingPulse 1.9s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* ---------- Ambient Obsidian Arena Lighting & Particles ---------- */
@@ -587,7 +844,90 @@
   animation: ccbCountdownBar 5s linear forwards;
 }
 
-/* Reduced motion accessibility */
+/* ---------- Celebration & Confetti Animations ---------- */
+
+@keyframes ccbCelebrationIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ccbConfettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-dx, 0px), 260px, 0) rotate(var(--confetti-rot, 540deg));
+  }
+}
+
+@keyframes ccbTrophyHalo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+@keyframes ccbPointFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.86);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-celebration-in {
+  animation: ccbCelebrationIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confetti-fall {
+  animation: ccbConfettiFall var(--confetti-dur, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--confetti-delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-trophy-halo {
+  animation: ccbTrophyHalo 2.8s ease-in-out infinite;
+}
+
+.animate-point-float {
+  animation: ccbPointFloat 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Manual reduce-motion override + OS preference */
+.ccb-reduce-motion *,
+.ccb-reduce-motion *::before,
+.ccb-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -619,8 +959,33 @@
   .animate-trophy-pop,
   .animate-stat-pop,
   .animate-fade-in,
-  .animate-countdown-bar {
+  .animate-countdown-bar,
+  .animate-celebration-in,
+  .animate-confetti-fall,
+  .animate-trophy-halo,
+  .animate-point-float,
+  .animate-slap-opp,
+  .animate-slap-self,
+  .animate-reveal-flip,
+  .animate-win-card-lift,
+  .animate-next-card-in,
+  .animate-count-bump,
+  .animate-slow-hide,
+  .animate-win-ring,
+  .animate-slap-ripple,
+  .animate-table-pulse,
+  .animate-tile-stagger,
+  .animate-fan-breathe {
     animation: none !important;
+  }
+
+  .ccb-reveal,
+  .ccb-reveal-left,
+  .ccb-reveal-right,
+  .ccb-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   *,
@@ -630,4 +995,105 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ---------- Zero-Lag GPU Scroll-Triggered Reveals ---------- */
+
+.ccb-reveal,
+.ccb-reveal-left,
+.ccb-reveal-right,
+.ccb-reveal-scale {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ccb-reveal {
+  transform: translate3d(0, 22px, 0);
+}
+
+.ccb-reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.ccb-reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.ccb-reveal-scale {
+  transform: translate3d(0, 14px, 0) scale(0.96);
+}
+
+.ccb-reveal.is-visible,
+.ccb-reveal-left.is-visible,
+.ccb-reveal-right.is-visible,
+.ccb-reveal-scale.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ---------- Extra Kinetic Zero-Lag Table & Card Animations ---------- */
+
+@keyframes ccbSlapRipple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+@keyframes ccbTablePulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ccbTileStagger {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ccbFanBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.animate-slap-ripple {
+  animation: ccbSlapRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-table-pulse {
+  animation: ccbTablePulse 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tile-stagger {
+  animation: ccbTileStagger 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-fan-breathe {
+  animation: ccbFanBreathe 3.4s ease-in-out infinite;
+  will-change: transform;
 }

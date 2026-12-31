@@ -40,7 +40,7 @@ export function HowToPlayPage({ onNavigate }: HowToPlayPageProps) {
       </div>
 
       <div className="divide-y divide-[#F8FAFC]/10 border-y border-[#F8FAFC]/10">
-        <section className="space-y-2 py-7">
+        <section className="ccb-reveal space-y-2 py-7">
           <h2 className="font-display text-3xl uppercase text-[#F8FAFC]">
             1. Card Distribution
           </h2>
@@ -49,7 +49,7 @@ export function HowToPlayPage({ onNavigate }: HowToPlayPageProps) {
           </p>
         </section>
 
-        <section className="space-y-2 py-7">
+        <section className="ccb-reveal space-y-2 py-7">
           <h2 className="font-display text-3xl uppercase text-[#F8FAFC]">
             2. Category Selection &amp; Card Privacy
           </h2>
@@ -58,7 +58,7 @@ export function HowToPlayPage({ onNavigate }: HowToPlayPageProps) {
           </p>
         </section>
 
-        <section className="space-y-4 py-7">
+        <section className="ccb-reveal space-y-4 py-7">
           <h2 className="font-display text-3xl uppercase text-[#F8FAFC]">
             3. Higher vs. Lower Comparisons
           </h2>
@@ -78,7 +78,7 @@ export function HowToPlayPage({ onNavigate }: HowToPlayPageProps) {
           </div>
         </section>
 
-        <section className="space-y-2 py-7">
+        <section className="ccb-reveal space-y-2 py-7">
           <h2 className="font-display text-3xl uppercase text-[#F8FAFC]">
             4. Scoring &amp; Turn Rotation
           </h2>
@@ -95,7 +95,7 @@ export function HowToPlayPage({ onNavigate }: HowToPlayPageProps) {
           </ul>
         </section>
 
-        <section className="space-y-2 py-7">
+        <section className="ccb-reveal space-y-2 py-7">
           <h2 className="font-display text-3xl uppercase text-[#F8FAFC]">
             5. Sudden Death &amp; Joint Champions
           </h2>

@@ -3,6 +3,7 @@ import type {
   CreateMatchRequestDto,
   FinalResultDto,
   HealthResponseDto,
+  MatchMode,
   MatchSnapshotDto,
   ParticipantHandDto,
   PlayerDto,
@@ -16,7 +17,9 @@ import type {
   RoomSnapshotDto,
   RoundResultDto,
   StatCategory,
+  TeamsOverviewResponseDto,
   TurnStateDto,
+  CricketGender,
 } from '../types/api.ts';
 
 export class ApiClientError extends Error {
@@ -45,19 +48,41 @@ export interface PlayersQuery {
   search?: string;
   country?: string;
   pool?: PlayerPoolId | string;
+  gender?: CricketGender;
 }
 
 export interface CricketCardBattleApi {
   getHealth(): Promise<HealthResponseDto>;
   getPools(): Promise<{ pools: PlayerPoolInfoDto[] }>;
   getPlayers(query?: PlayersQuery): Promise<PlayersListResponseDto>;
+  getTeams(): Promise<TeamsOverviewResponseDto>;
   getPlayerById(id: string): Promise<PlayerDto>;
   getPlayerImages(): Promise<PlayerImagesResponseDto>;
-  createRoom(input: { hostName: string; poolId: PlayerPoolId; maxPlayers?: number }): Promise<RoomSessionDto>;
+  createRoom(input: {
+    hostName: string;
+    poolId: PlayerPoolId;
+    maxPlayers?: number;
+    gameMode?: MatchMode;
+    cardsPerPlayer?: number;
+    maxRounds?: number;
+    balanceShuffle?: boolean;
+  }): Promise<RoomSessionDto>;
   getRoom(code: string): Promise<RoomSnapshotDto>;
   joinRoom(code: string, displayName: string): Promise<RoomSessionDto>;
   addLocalRoomPlayer(code: string, seatToken: string, displayName: string): Promise<RoomSnapshotDto>;
-  updateRoomPool(code: string, seatToken: string, poolId: PlayerPoolId, maxPlayers?: number): Promise<RoomSnapshotDto>;
+  removeRoomMember(code: string, seatToken: string, participantId: string): Promise<RoomSnapshotDto>;
+  updateRoomPool(
+    code: string,
+    seatToken: string,
+    poolId: PlayerPoolId,
+    maxPlayers?: number,
+    settings?: {
+      gameMode?: MatchMode;
+      cardsPerPlayer?: number;
+      maxRounds?: number;
+      balanceShuffle?: boolean;
+    },
+  ): Promise<RoomSnapshotDto>;
   startRoomMatch(code: string, seatToken: string): Promise<{ room: RoomSnapshotDto; match: MatchSnapshotDto }>;
   getRoomChat(code: string): Promise<{ messages: RoomChatMessageDto[] }>;
   sendRoomChat(
@@ -151,8 +176,15 @@ export class RestApiClient implements CricketCardBattleApi {
     if (query?.pool?.trim() && query.pool !== 'ALL') {
       params.set('pool', query.pool.trim());
     }
+    if (query?.gender) {
+      params.set('gender', query.gender);
+    }
     const qs = params.toString();
     return this.request<PlayersListResponseDto>(`/api/players${qs ? `?${qs}` : ''}`);
+  }
+
+  getTeams(): Promise<TeamsOverviewResponseDto> {
+    return this.request<TeamsOverviewResponseDto>('/api/teams');
   }
 
   getPlayerById(id: string): Promise<PlayerDto> {
@@ -167,6 +199,10 @@ export class RestApiClient implements CricketCardBattleApi {
     hostName: string;
     poolId: PlayerPoolId;
     maxPlayers?: number;
+    gameMode?: MatchMode;
+    cardsPerPlayer?: number;
+    maxRounds?: number;
+    balanceShuffle?: boolean;
   }): Promise<RoomSessionDto> {
     return this.request<RoomSessionDto>('/api/rooms', {
       method: 'POST',
@@ -197,16 +233,36 @@ export class RestApiClient implements CricketCardBattleApi {
     });
   }
 
+  removeRoomMember(
+    code: string,
+    seatToken: string,
+    participantId: string,
+  ): Promise<RoomSnapshotDto> {
+    return this.request<RoomSnapshotDto>(
+      `/api/rooms/${encodeURIComponent(code)}/members/${encodeURIComponent(participantId)}`,
+      {
+        method: 'DELETE',
+        headers: { 'X-Player-Token': seatToken },
+      },
+    );
+  }
+
   updateRoomPool(
     code: string,
     seatToken: string,
     poolId: PlayerPoolId,
     maxPlayers?: number,
+    settings?: {
+      gameMode?: MatchMode;
+      cardsPerPlayer?: number;
+      maxRounds?: number;
+      balanceShuffle?: boolean;
+    },
   ): Promise<RoomSnapshotDto> {
     return this.request<RoomSnapshotDto>(`/api/rooms/${encodeURIComponent(code)}/pool`, {
       method: 'PATCH',
       headers: { 'X-Player-Token': seatToken },
-      body: JSON.stringify({ poolId, maxPlayers }),
+      body: JSON.stringify({ poolId, maxPlayers, ...settings }),
     });
   }
 
