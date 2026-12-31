@@ -1,0 +1,6 @@
+{
+  "name": "Cricket Card Battle",
+  "description": "Local pass-and-play international T20I cricket statistics card game built for Spring Boot REST API integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
